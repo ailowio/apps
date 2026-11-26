@@ -1,0 +1,93 @@
+# Salvar como .github/workflows/qualidade.yml
+# Template do harness — ajuste comandos ao stack. Itens marcados [B] são gates de tier B.
+# CI-01..18 (ver practices/ci-quality-gates.md). Em tier B, fixe actions de terceiros por SHA (CI-18).
+name: Qualidade
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:                       # CI-17
+  group: qualidade-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:                       # CI-07: mínimo
+  contents: read
+
+jobs:
+  lint-tipos:                      # barato primeiro (CI-03)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci                # CI-05: falha se lockfile fora de sincronia
+      - run: npm run lint
+      - run: npm run typecheck
+
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:                      # TEST-12: banco real
+      postgres:
+        image: postgres:16-alpine  # ENV-02: tag fixa
+        env: { POSTGRES_USER: app, POSTGRES_PASSWORD: senha-de-teste, POSTGRES_DB: app_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U app" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://app:senha-de-teste@localhost:5432/app_test   # só aqui é aceitável (efêmero)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test -- --coverage          # TEST-14
+      - run: npm run test:integracao
+      # [B] gate de cobertura NÃO-regressiva vs main (CI-04): compare com o relatório da main
+      #     (ex.: ferramenta de cobertura do projeto / comentário de PR) e falhe se cair.
+
+  seguranca:                       # [B] SAST + SCA + secrets (SEC-05/10/14)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Secret scan
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source /repo --verbose
+        # TODO(tier B): fixar versão/digest da imagem (nunca latest — ENV-02)
+      - name: SCA
+        run: npm audit --omit=dev --audit-level=high
+      - name: SAST (Semgrep)
+        run: |
+          docker run --rm -v "$PWD:/src" semgrep/semgrep semgrep scan --config p/default --error --severity ERROR
+        # Comece bloqueando só alto/crítico (CI-11). Verifique a forma atual de invocar o Semgrep na doc oficial.
+
+  contrato:                        # [B] DOC-05
+    runs-on: ubuntu-latest
+    needs: [lint-tipos]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npx @stoplight/spectral-cli lint openapi.yaml
+      # Schemathesis contra a API em execução (subir via docker compose no job)
+
+  imagem:                          # [B] SEC-12
+    runs-on: ubuntu-latest
+    needs: [lint-tipos, testes]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t app:${{ github.sha }} .
+      - uses: aquasecurity/trivy-action@0.28.0     # exemplo do curso; confira a versão atual e fixe por SHA em B
+        with:
+          image-ref: app:${{ github.sha }}
+          severity: CRITICAL,HIGH
+          exit-code: "1"
+
+# Depois de criar: Settings → Branches → proteger `main`:
+#   PR + 1 aprovação, checks OBRIGATÓRIOS pelos nomes estáveis acima (lint-tipos, testes, seguranca, imagem),
+#   branch atualizada, sem bypass de admin (CI-08/10).

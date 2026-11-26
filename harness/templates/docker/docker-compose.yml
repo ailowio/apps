@@ -1,0 +1,35 @@
+# Ambiente LOCAL descartável. A senha em texto aqui só vale para dev local — nunca replique em ambiente compartilhado.
+# Em qualquer outro ambiente: variáveis do ambiente / secret store (ENV-04, SEC-01).
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://app:senha-local@db:5432/app    # "db" = hostname na rede do Compose
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    depends_on:
+      db:
+        condition: service_healthy                             # ordem ≠ pronto (ENV-11)
+
+  db:
+    image: postgres:16-alpine                                  # tag fixa (ENV-02)
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: senha-local
+      POSTGRES_DB: app
+    volumes:
+      - dbdata:/var/lib/postgresql/data                        # sobrevive a `down`; `down -v` APAGA (ENV-12)
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      retries: 5
+
+volumes:
+  dbdata:
+
+# Validação (exercício M1):
+#   docker compose up -d --build        → app e db "healthy"
+#   curl -s http://localhost:8000/health → {"status":"ok"}
+#   docker compose exec app whoami       → appuser   (se for root, revise a posição de USER)
+# Banco de TESTES separado do de dev (ENV-13): adicione um serviço `db_test` ou use schema/URL próprios.

@@ -1,0 +1,21 @@
+---
+description: Protocolo do harness FullCycle — gate de leitura obrigatório para qualquer trabalho
+alwaysApply: true
+---
+
+# Protocolo do harness (obrigatório)
+
+Antes de criar/alterar qualquer app em `D:\apps/<app>/` (feature, bugfix, refator, infra, banco, CI, docs, incidente):
+
+1. Ler `harness/PROTOCOLO.md` inteiro.
+2. Cumprir o **gate de leitura**: classificar o trabalho (tabela de roteamento), declarar **tier S/A/B**, listar **IDs de regra** (`TEST-07`, `SEC-03`…) e **critérios de aceite mensuráveis**.
+3. Ler apenas as práticas roteadas em `harness/practices/` e usar o checklist de `harness/checklists/`.
+4. Seguir o ciclo de vida (§4) e a Definition of Done (§5). Templates em `harness/templates/`.
+
+Regras permanentes: test-first (nunca mudar teste para passar) · mudança mínima · não refatorar sem testes · segredos/PII fora de repo, logs e prompts · verificar libs/versões na doc oficial · decisão estrutural ⇒ ADR com alternativas · IA comenta, humano aprova · ações irreversíveis/externas só com pedido explícito · divergir de regra OBRIGATÓRIA só pelo protocolo de exceção (§7).
+
+Auditoria (4 pilares): acessos · mudanças em produção · rotinas computacionais · interfaces entre sistemas ⇒ ler `harness/practices/auditoria-governanca.md` (regras `AUD-*`), atualizar inventários em `harness/templates/auditoria/` e deixar **evidência** (PR, CI, aprovação, log). Agentes não alteram produção fora de PR aprovado por humano.
+
+Melhoria contínua: siga `harness/aprendizado/licoes-ativas.md`. Quando algo falhar ou o usuário corrigir o agente, registre a lição (`node harness/scripts/licoes.mjs nova "<título>"`, `harness/checklists/aprendizado.md`), com análise sem culpa e ação de maior nível possível (regras `MC-*`).
+
+Na dúvida: `harness/README.md` (mapa) e `harness/reference/ressalvas.md` (limites/adaptações).

@@ -1,0 +1,16 @@
+---
+description: Apps nascem sob D:\apps e herdam o harness FullCycle
+alwaysApply: true
+---
+
+# Harness e apps
+
+- Cada aplicativo novo vive em `D:\apps/<nome-do-app>/`, como **irmão** de `harness/` — nunca dentro de `harness/`.
+- Todo app tem `CLAUDE.md`/`AGENTS.md` próprio (de `harness/templates/app-CLAUDE.md`) apontando para `harness/PROTOCOLO.md`, e README declarando **tier** e quais práticas adotou/pulou.
+- Antes de decidir arquitetura, testes, CI, docs, observabilidade ou IA, consulte `harness/practices/` (regras com ID) e `harness/glossary.md`.
+- Preferir citar e aplicar práticas do harness a reinventar padrões genéricos.
+- Não copiar material bruto do LMS (HTML/vídeo/transcript) para dentro de um app; o espelho textual fica em `harness/` (`modules/`/`auloes/` = FullCycle; `metodologias/` = outros cursos).
+- Packs de curso externos → `harness/metodologias/<slug>/` com `SOURCE.md` + linha em `metodologias/INDEX.md` (não em `D:\videos`, salvo bancada de vídeo/motion).
+- `_scratch/` é temporário: nunca commitá-lo; mídia só existe para transcrição.
+- Secrets ficam em `.env` (gitignored); use `.env.example` só com nomes de variáveis.
+- Lição generalizável de um app volta para o harness (PR em `harness/practices/`).

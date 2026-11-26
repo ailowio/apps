@@ -1,0 +1,55 @@
+# Scratch media (temporary downloads for transcription)
+_scratch/
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.m4a
+*.mp3
+*.wav
+*.aac
+*.flac
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json
+
+# Apps with their own repos (stay local siblings; not part of this monorepo publish)
+ailow-cloud/
+ailow-index/
+ailow-pulse/
+ailow-pulse*/
+
+# Local git worktrees / agent scratch checkouts
+_wt-*/
+
+# Local session / tool dumps (not product)
+.playwright-mcp/
+PROXIMA-SESSAO*.md
+
+# Course mirrors & packs — personal enrollment material; do NOT publish (SOURCE.md)
+harness/modules/
+harness/auloes/
+harness/bibliography/
+harness/metodologias/
+harness/inventory/
+harness/_scratch/
+harness/exports/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+
+# Node / Python noise if tools appear later
+node_modules/
+__pycache__/
+.venv/
+venv/
+dist/
+build/
+*.log
