@@ -4,6 +4,8 @@ Base de práticas, checklists e templates que **todo app** em `D:\apps\<app>\` h
 
 > **Comece por [`PROTOCOLO.md`](PROTOCOLO.md).** Ele define o gate de leitura, os tiers S/A/B, o ciclo de vida de uma mudança, a Definition of Done e as regras para agentes de IA.
 
+> **Clone público:** o GitHub publica só o destilado (`practices/`, `checklists/`, `templates/`, `aprendizado/`, …). Espelhos LMS (`modules/`, `auloes/`, `bibliography/`, `inventory/`) e packs em `metodologias/` ficam **só no disco local** (gitignored) — ver [`SOURCE.md`](SOURCE.md).
+
 ## Mapa
 
 | Pasta / arquivo | Conteúdo |
