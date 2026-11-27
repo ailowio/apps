@@ -9,7 +9,7 @@ escopo: app:ailow-index
 categoria: testes
 regras: TEST-06, UXM-03, L-0006
 status: verificar
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-18
 verificar_em: 2026-12-10
 nivel_acao: automatizar
@@ -36,8 +36,8 @@ Sem culpa (MC-03). Sem segredos/PII (MC-20).
 A seta "Voltar" das páginas internas do ailow-index volta exatamente uma tela, sem laço, e o Voltar do sistema com um overlay aberto (dialog do avatar) fecha o overlay em vez de sair da página.
 
 ## 2. O que aconteceu?
-Em 2026-11-18, testando o preview local antes do deploy, o Pedro relatou "o voltar às vezes não funciona". A S12c reproduziu com E2E 3 defeitos (a S05 tinha testado só os caminhos home → ícone → página):
-- label → "Todo o feed" (`/pedro`) → seta: `history.back()` voltava à label de onde o usuário saiu (laço);
+Em 2026-11-18, testando o preview local antes do deploy, o usuário relatou "o voltar às vezes não funciona". A S12c reproduziu com E2E 3 defeitos (a S05 tinha testado só os caminhos home → ícone → página):
+- label → "Todo o feed" (página do autor) → seta: `history.back()` voltava à label de onde o usuário saiu (laço);
 - Voltar do sistema com o dialog aberto em `/apresentacao`: saía da página;
 - toque duplo na seta: 2 `history.back()`, andava 2 telas.
 Nada em produção (o site ainda não estava no ar). Correção no PR #21 do ailow-index.

@@ -1,6 +1,6 @@
 ---
 id: L-0022
-titulo: Apagou o tenant de teste ao fim do plano sem reconfirmar se o Pedro ainda precisava dele
+titulo: Apagou o tenant de teste ao fim do plano sem reconfirmar se o usuário ainda precisava dele
 data: 2026-11-12
 tipo: correcao-agente
 gatilho: correcao-agente
@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: processo
 regras: AUD-24, IA-05
 status: em-acao
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-20
 verificar_em: 2026-12-10
 nivel_acao: orientar
@@ -30,15 +30,15 @@ Campos (MC-01..MC-11):
 Sem culpa (MC-03). Sem segredos/PII (MC-20).
 -->
 
-# L-0022 — Apagou o tenant de teste ao fim do plano sem reconfirmar se o Pedro ainda precisava dele
+# L-0022 — Apagou o tenant de teste ao fim do plano sem reconfirmar se o usuário ainda precisava dele
 
 ## 1. O que deveria acontecer?
-Ao terminar a medição de carga (S14e), o plano mandava apagar todos os dados de teste. Mas o Pedro vai trabalhar na UX/UI logo em seguida e queria o banco de produção **cheio** de dados de teste até acabar. O agente deveria ter perguntado, antes de apagar, se o tenant ainda era útil.
+Ao terminar a medição de carga (S14e), o plano mandava apagar todos os dados de teste. Mas o usuário vai trabalhar na UX/UI logo em seguida e queria o banco de produção **cheio** de dados de teste até acabar. O agente deveria ter perguntado, antes de apagar, se o tenant ainda era útil.
 
 ## 2. O que aconteceu?
 - O agente seguiu o item 3 do handoff ("apagar TUDO do teste ao final") assim que a decisão sobre o RNF-02 foi tomada, na mesma hora, sem perguntar.
-- Minutos depois o Pedro pediu para **não apagar** e deixar a limpeza como pendência. Os dados já tinham sido removidos (transação verificada, credencial destruída).
-- Impacto: o tenant e as ~5 900 vendas/864 SKUs/200 clientes sintéticos precisam ser recriados (um login do Admin com TOTP pelo Pedro, mais uma rodada do k6 para repopular). Nenhum dado real, nenhum segredo exposto.
+- Minutos depois o usuário pediu para **não apagar** e deixar a limpeza como pendência. Os dados já tinham sido removidos (transação verificada, credencial destruída).
+- Impacto: o tenant e as ~5 900 vendas/864 SKUs/200 clientes sintéticos precisam ser recriados (um login do Admin com TOTP pelo usuário, mais uma rodada do k6 para repopular). Nenhum dado real, nenhum segredo exposto.
 
 ## 3. Por que houve diferença? (fatores contribuintes)
 - O handoff descrevia a limpeza como passo final fixo, e o agente tratou o plano como autorização permanente, em vez de uma intenção que podia ter mudado.
@@ -47,13 +47,13 @@ Ao terminar a medição de carga (S14e), o plano mandava apagar todos os dados d
 
 ## 4. O que manter / o que melhorar?
 - Manter: a limpeza em uma transação com verificação interna e o `shred` das credenciais; o rastro no diário privado.
-- Melhorar: antes de qualquer remoção de dados (mesmo de teste, mesmo planejada), confirmar com o Pedro se ainda são necessários.
+- Melhorar: antes de qualquer remoção de dados (mesmo de teste, mesmo planejada), confirmar com o usuário se ainda são necessários.
 
 ## 5. Ações
 | # | Ação (verificável) | Correção ou corretiva | Tipo (prevenir/detectar/mitigar) | Nível (MC-07) | Dono | Prazo | Status |
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
-| 1 | Lição ativa nº 16 em `licoes-ativas.md` | corretiva | prevenir | orientar | Pedro (execução: agente) | 2026-11-13 | feita |
-| 2 | Pendência no plano: recriar o tenant de teste e só apagar quando o Pedro terminar UX/UI | corretiva | mitigar | documentar | Pedro | 2026-11-20 | feita (Estado de retomada) |
+| 1 | Lição ativa nº 16 em `licoes-ativas.md` | corretiva | prevenir | orientar | usuário master (execução: agente) | 2026-11-13 | feita |
+| 2 | Pendência no plano: recriar o tenant de teste e só apagar quando o usuário terminar UX/UI | corretiva | mitigar | documentar | usuário master | 2026-11-20 | feita (Estado de retomada) |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: na próxima limpeza de dados de teste, o agente pergunta antes de apagar.

@@ -9,7 +9,7 @@ escopo: harness
 categoria: ia
 regras: IA-05, DOC-07, IA-13
 status: verificar
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-10
 verificar_em: 2026-12-10
 nivel_acao: padronizar
@@ -22,7 +22,7 @@ recorrencia: 3
 Toda afirmação do harness sobre fontes externas (normas, livros, repositórios) deveria ser verificável — ou marcada como não verificada.
 
 ## 2. O que aconteceu?
-Na pesquisa de auditoria, resultados de busca atribuíam a lista de "4 áreas de ITGC" a um documento da SEC que não pôde ser lido. No diagnóstico do `sgi-copel`, a ausência de `dependabot.yml` quase foi descrita como "sem SCA" (os alertas podem estar ativos na plataforma) e skills pessoais quase foram descritas como sendo do repositório. Os três casos foram pegos na revisão antes da entrega e reescritos com o status correto.
+Na pesquisa de auditoria, resultados de busca atribuíam a lista de "4 áreas de ITGC" a um documento da SEC que não pôde ser lido. No diagnóstico do `erp-referencia`, a ausência de `dependabot.yml` quase foi descrita como "sem SCA" (os alertas podem estar ativos na plataforma) e skills pessoais quase foram descritas como sendo do repositório. Os três casos foram pegos na revisão antes da entrega e reescritos com o status correto.
 
 ## 3. Por que houve diferença? (fatores contribuintes)
 - Resumos de busca apresentam afirmações secundárias com tom de certeza.

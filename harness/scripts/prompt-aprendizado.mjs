@@ -1,13 +1,18 @@
 // UserPromptSubmit hook do harness (MC-01/MC-14): quando a mensagem do usuário indica falha ou correção,
 // lembra o agente de transformar isso em lição depois de resolver. Não bloqueia nada.
-// Escopo: só age quando a sessão roda em D:\apps (qualquer subpasta).
+// Escopo: só age quando a sessão roda na raiz do repositório (pasta acima de harness/, ex.: D:\apps) ou
+// em subpasta dela. A raiz vem da localização deste script (ADR-002).
 import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 let inp = {};
 try { inp = JSON.parse(fs.readFileSync(0, "utf8")); } catch { process.exit(0); }
 
-const cwd = String(inp.cwd ?? "").replace(/\\/g, "/").toLowerCase();
-if (!(cwd === "d:/apps" || cwd.startsWith("d:/apps/"))) process.exit(0);
+const norm = (p) => String(p ?? "").replace(/\\/g, "/").toLowerCase();
+const raiz = norm(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")).replace(/\/$/, "");
+const cwd = norm(inp.cwd);
+if (!(cwd === raiz || cwd.startsWith(raiz + "/"))) process.exit(0);
 
 const prompt = String(inp.prompt ?? "");
 const SINAIS = new RegExp(

@@ -1,6 +1,6 @@
 # Fontes da prática de auditoria (`AUD`) — o que foi verificado
 
-Pesquisa feita em 2026-11-10, a pedido do Pedro, após visita do auditor de sistemas Lucas Batista (4 pilares: acessos · mudanças · rotinas computacionais · interfaces e sistemas).
+Pesquisa feita em 2026-11-10, a pedido do usuário, após visita de um auditor de sistemas (4 pilares: acessos · mudanças · rotinas computacionais · interfaces e sistemas).
 
 **Legenda de confiabilidade:**
 - ✅ **Verificado na fonte** — li a página/obra e o dado conferiu.

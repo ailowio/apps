@@ -9,7 +9,7 @@ escopo: app:ailow-index
 categoria: testes
 regras: TEST-01, CI-01
 status: em-acao
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-27
 verificar_em: 2026-12-10
 nivel_acao: padronizar
@@ -50,7 +50,7 @@ Manter: o gate que derruba o build com o feed real. Melhorar: o padrão para pá
 | # | Ação (verificável) | Correção ou corretiva | Tipo (prevenir/detectar/mitigar) | Nível (MC-07) | Dono | Prazo | Status |
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
 | 1 | `/vem-ai` só lança erro de quadro com o feed real; Vitest cobre o feed real (PR da V12) | correção | mitigar | padronizar | agente | 2026-11-20 | feito |
-| 2 | Comentário no `CLAUDE.md` do ailow-index (Fluxo de entrega): "página que cita entradas do feed tem de passar no build de fixture (`AILOW_PRS_DIR`)" na próxima sessão que tocar o CLAUDE.md | corretiva | prevenir | documentar | Pedro (execução: agente) | 2026-11-27 | aberta |
+| 2 | Comentário no `CLAUDE.md` do ailow-index (Fluxo de entrega): "página que cita entradas do feed tem de passar no build de fixture (`AILOW_PRS_DIR`)" na próxima sessão que tocar o CLAUDE.md | corretiva | prevenir | documentar | usuário master (execução: agente) | 2026-11-27 | aberta |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: a próxima página que citar entradas (V14, V16) passa no `feed-build.test.ts` na primeira rodada.

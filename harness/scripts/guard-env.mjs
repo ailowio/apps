@@ -1,15 +1,19 @@
 // PreToolUse guard do harness: impede que o agente LEIA arquivos .env reais.
-// Escopo: só age quando a sessão roda em D:\apps (qualquer subpasta). Fora disso, não faz nada.
+// Escopo: só age quando a sessão roda na raiz do repositório (pasta acima de harness/, ex.: D:\apps) ou
+// em subpasta dela. Fora disso, não faz nada. A raiz vem da localização deste script (ADR-002).
 // Permite: .env.example / .env.sample / .env.template e a cópia `cp .env.example .env`.
 // Entrada: JSON do hook no stdin. Saída: JSON com permissionDecision=deny, ou nada (permite).
 import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 let inp = {};
 try { inp = JSON.parse(fs.readFileSync(0, "utf8")); } catch { process.exit(0); }
 
 const norm = (p) => String(p ?? "").replace(/\\/g, "/").toLowerCase();
+const raiz = norm(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")).replace(/\/$/, "");
 const cwd = norm(inp.cwd);
-if (!(cwd === "d:/apps" || cwd.startsWith("d:/apps/"))) process.exit(0);
+if (!(cwd === raiz || cwd.startsWith(raiz + "/"))) process.exit(0);
 
 const SAFE_SUFFIX = /\.(example|sample|template)$/i;
 const isSecretEnvName = (name) => /^\.env(\..+)?$/i.test(name) && !SAFE_SUFFIX.test(name);

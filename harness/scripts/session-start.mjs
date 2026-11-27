@@ -1,30 +1,35 @@
 // SessionStart hook do harness: lembra o gate de leitura e checa se o app tem tier + CLAUDE.md.
-// Escopo: só age quando a sessão roda em D:\apps (qualquer subpasta). Fora disso, não faz nada.
+// Escopo: só age quando a sessão roda na raiz do repositório (a pasta acima de harness/, ex.: D:\apps) ou
+// em qualquer subpasta dela. Fora disso, não faz nada. A raiz vem da localização deste script (ADR-002).
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const norm = (p) => p.replace(/\\/g, "/");
+const raizLow = norm(RAIZ).toLowerCase().replace(/\/$/, "");
 
 let inp = {};
 try { inp = JSON.parse(fs.readFileSync(0, "utf8")); } catch { /* sem stdin: segue com cwd do processo */ }
 
 const cwdRaw = String(inp.cwd ?? process.cwd());
-const norm = (p) => p.replace(/\\/g, "/");
 const cwd = norm(cwdRaw);
 const low = cwd.toLowerCase();
-if (!(low === "d:/apps" || low.startsWith("d:/apps/"))) process.exit(0);
+if (!(low === raizLow || low.startsWith(raizLow + "/"))) process.exit(0);
 
-const rest = cwd.slice("d:/apps".length).replace(/^\//, "");
+const rest = cwd.slice(raizLow.length).replace(/^\//, "");
 const seg = rest.split("/")[0];
 const NOT_APPS = new Set(["", "harness", "_scratch", ".cursor", ".claude", ".git"]);
 const lines = [
-  "HARNESS ATIVO (D:\\apps). Antes de qualquer trabalho: ler harness/PROTOCOLO.md e cumprir o gate de leitura (§1): " +
-    "tipo de tarefa → tier S/A/B → IDs de regra → critérios de aceite mensuráveis. Só depois implementar (test-first).",
+  `HARNESS ATIVO (${RAIZ}). Antes de qualquer trabalho: ler harness/PROTOCOLO.md e cumprir o gate de leitura (§1): ` +
+    `tipo de tarefa → tier S/A/B → IDs de regra → critérios de aceite mensuráveis. Só depois implementar (test-first).`,
   "Auditoria (4 pilares: acessos, mudanças, rotinas, interfaces): ler harness/practices/auditoria-governanca.md e deixar evidência.",
   "Proibido ler .env reais; ações irreversíveis (push, deploy, migração em produção, reset --hard, down -v) só com pedido explícito.",
 ];
 const warnings = [];
 
 if (!NOT_APPS.has(seg.toLowerCase())) {
-  const appDir = path.join("D:\\apps", seg);
+  const appDir = path.join(RAIZ, seg);
   const hasClaude = fs.existsSync(path.join(appDir, "CLAUDE.md")) || fs.existsSync(path.join(appDir, "AGENTS.md"));
   let tier = null;
   try {
@@ -36,7 +41,7 @@ if (!NOT_APPS.has(seg.toLowerCase())) {
   if (!tier) warnings.push(`App '${seg}' sem TIER declarado no README (formato: "Tier: S|A|B"). Declare/pergunte antes de implementar (PROTOCOLO §3).`);
   if (!hasClaude) warnings.push(`App '${seg}' sem CLAUDE.md/AGENTS.md próprio. Criar a partir de harness/templates/app-CLAUDE.md.`);
 } else if (seg === "") {
-  lines.push("Sessão na raiz de D:\\apps. Se for trabalhar num app, entre na pasta do app ou informe qual.");
+  lines.push(`Sessão na raiz de ${RAIZ}. Novo por aqui? Digite /comecar (onboarding). Se for trabalhar num app, entre na pasta do app ou informe qual.`);
 }
 
 // Aprendizado (MC-13/16/19): resumo do registro de lições

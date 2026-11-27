@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: testes
 regras: TEST-08, CI-09, IA-05
 status: em-acao
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-14
 verificar_em: 2026-12-10
 nivel_acao: automatizar

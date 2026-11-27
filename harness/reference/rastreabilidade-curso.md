@@ -67,8 +67,8 @@ Catálogo consolidado em [`leituras.md`](leituras.md).
 
 ## Curso irmão: IA Generativa 4.0 (`id=42`)
 
-Não está neste espelho (`modules/` é só FullCycle `id=43`). Pack e transcripts: [`../metodologias/ia-generativa-40/`](../metodologias/ia-generativa-40/SOURCE.md).  
-**Ponte operacional** (mapa módulo↔práticas, padrões P-RAG/MCP/AUTO/AGT, aplicações em ailow-*/sgi-copel, backlog de destilação): [`ponte-fullcycle-ia-generativa.md`](ponte-fullcycle-ia-generativa.md).
+Não está neste espelho (`modules/` é só FullCycle `id=43`). Pack e transcripts: `../metodologias/ia-generativa-40/` *(local)*.  
+**Ponte operacional** (mapa módulo↔práticas, padrões P-RAG/MCP/AUTO/AGT, aplicações em ailow-*/erp-referencia, backlog de destilação): [`ponte-fullcycle-ia-generativa.md`](ponte-fullcycle-ia-generativa.md).
 
 ## Lacunas conhecidas do espelho
 - Slides do LMS (`*-slides.md`) têm pouco texto (conteúdo em imagem) — ver `inventory/status.md`.

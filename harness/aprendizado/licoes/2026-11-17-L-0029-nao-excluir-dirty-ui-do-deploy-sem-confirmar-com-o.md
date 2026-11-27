@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: processo
 regras: MC-07, OPS-04
 status: em-acao
-dono: Pedro
+dono: usuário master
 prazo_acao: 2026-11-18
 verificar_em: 2026-11-25
 nivel_acao: padronizar
@@ -42,7 +42,7 @@ PR #42 (eixos-grade) + tag `v1.4.0` foram implantados. O agente deixou de fora d
 | # | Ação (verificável) | Correção ou corretiva | Tipo | Nível | Dono | Prazo | Status |
 |---|--------------------|-----------------------|------|-------|------|-------|--------|
 | 1 | PR #43 com logo+transição+badge → merge + `v1.4.1` + deploy | Correção | mitigar | padronizar | agente | 2026-11-18 | em-acao |
-| 2 | Regra ativa: pré-tag listar uncommitted e não omitir UI sem OK | Corretiva | prevenir | padronizar | Pedro | 2026-11-25 | aberta |
+| 2 | Regra ativa: pré-tag listar uncommitted e não omitir UI sem OK | Corretiva | prevenir | padronizar | usuário master | 2026-11-25 | aberta |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: produção com logo oficial (5 paths), badge “Dono” completo, versão ≥ 1.4.1

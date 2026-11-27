@@ -1,6 +1,7 @@
 # D:\apps — monorepo pessoal de aplicativos
 
 Este workspace é governado pelo **harness de engenharia** em `harness/` (destilado do curso FullCycle 4.0 / Geração Tech).
+**Onboarding:** se a pessoa digitar `/comecar`, `/start`, `//começar` ou "começar", siga `harness/onboarding/comecar.md` (comandos em `.claude/skills/`; `AGENTS.md` traz o mesmo para outras ferramentas).
 
 ## Protocolo (carregado automaticamente em toda sessão)
 

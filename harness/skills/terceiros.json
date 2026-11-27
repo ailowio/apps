@@ -1,0 +1,44 @@
+[
+  {
+    "nome": "superpowers (plugin)",
+    "para_que": "O fluxo de trabalho do harness em skills: brainstorming → plano → TDD → depuração sistemática → verificação antes de dizer pronto. É a skill mais usada aqui.",
+    "origem": "https://github.com/obra/superpowers",
+    "licenca": "MIT",
+    "instalar": "Claude Code: `/plugin install superpowers@claude-plugins-official` · Codex, Cursor e outros: ver o README da origem"
+  },
+  {
+    "nome": "andrej-karpathy-skills (plugin)",
+    "para_que": "Regras de comportamento contra erros comuns de IA ao programar: mudança cirúrgica, explicitar suposições, critério de sucesso verificável.",
+    "origem": "https://github.com/multica-ai/andrej-karpathy-skills",
+    "licenca": "MIT",
+    "instalar": "Claude Code: `/plugin marketplace add multica-ai/andrej-karpathy-skills` e depois `/plugin install andrej-karpathy-skills@karpathy-skills`"
+  },
+  {
+    "nome": "frontend-design (plugin oficial)",
+    "para_que": "Direção visual para telas e sites que não parecem genéricos: tipografia, cor, layout.",
+    "origem": "https://github.com/anthropics/claude-plugins-official",
+    "licenca": "Apache-2.0",
+    "instalar": "Claude Code: `/plugin install frontend-design@claude-plugins-official`"
+  },
+  {
+    "nome": "skill-creator (plugin oficial)",
+    "para_que": "Criar, testar e melhorar as suas próprias skills.",
+    "origem": "https://github.com/anthropics/claude-plugins-official",
+    "licenca": "Apache-2.0",
+    "instalar": "Claude Code: `/plugin install skill-creator@claude-plugins-official`"
+  },
+  {
+    "nome": "playwright-skill (plugin)",
+    "para_que": "Automatizar o navegador para testar sites de verdade (cliques, formulários, screenshots): base dos testes E2E.",
+    "origem": "https://github.com/lackeyjb/playwright-skill",
+    "licenca": "MIT",
+    "instalar": "Claude Code: `/plugin marketplace add lackeyjb/playwright-skill` e depois `/plugin install playwright-skill@playwright-skill`"
+  },
+  {
+    "nome": "dx (plugin, handoff)",
+    "para_que": "Escrever um documento de passagem (handoff) para a próxima sessão continuar o trabalho sem perder contexto.",
+    "origem": "https://github.com/ykdojo/claude-code-tips",
+    "licenca": "todos os direitos reservados (só instalar da origem, não copiar)",
+    "instalar": "Claude Code: `/plugin marketplace add ykdojo/claude-code-tips` e depois `/plugin install dx@ykdojo`"
+  }
+]

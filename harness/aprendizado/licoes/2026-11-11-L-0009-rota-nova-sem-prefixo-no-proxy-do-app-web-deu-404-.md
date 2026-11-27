@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: testes
 regras: TEST-12
 status: verificar
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-11
 verificar_em: 2026-12-10
 nivel_acao: automatizar
@@ -38,9 +38,9 @@ API (330 testes) e web (121) estavam verdes, mas ao salvar uma despesa no navega
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
 | 1 | Acrescentar `financeiro` ao proxy | correção | mitigar | — | agente | 2026-11-11 | feito |
 | 2 | `apps/api/test/proxy-web.test.ts`: todo prefixo do OpenAPI precisa estar na lista do proxy (visto vermelho antes do conserto) | corretiva | detectar | automatizar | agente | 2026-11-11 | feito |
-| 3 | Na S14, repetir a conferência para o proxy HTTPS de produção (checklist do deploy) | corretiva | prevenir | padronizar | Pedro | 2026-11-30 | aberta |
+| 3 | Na S14, repetir a conferência para o proxy HTTPS de produção (checklist do deploy) | corretiva | prevenir | padronizar | usuário master | 2026-11-30 | aberta |
 | 4 | Recorrência na S06 (ajustes, 2026-11-12): o padrão do proxy exigia `/` ou o fim da URL depois do prefixo, então `/categorias?tipo=financeira` (query string) não era repassada: "Sem conexão" na tela com API e testes verdes. Achado de novo só no navegador. O teste do proxy agora monta a regex real do `vite.config.ts` e confere URLs com query string (visto vermelho antes do conserto) | correção + corretiva | detectar | automatizar | agente | 2026-11-12 | feito |
-| 5 | Na S14, o proxy HTTPS de produção também precisa casar `?` depois do prefixo | corretiva | prevenir | padronizar | Pedro | 2026-11-30 | aberta |
+| 5 | Na S14, o proxy HTTPS de produção também precisa casar `?` depois do prefixo | corretiva | prevenir | padronizar | usuário master | 2026-11-30 | aberta |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: a S07 (`/produtos`) e as seguintes não chegam ao navegador com 404 de proxy; o teste reprova se alguém esquecer o prefixo.

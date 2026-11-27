@@ -1,6 +1,6 @@
 # 15 · UX para apps mobile (`UXM`)
 
-**Origem:** decisões de produto do Pedro (nov/2026), válidas para **todos** os apps mobile/PWA de `D:\apps` (não só o ailow-cloud). *(adaptação do harness, não vem do curso)*
+**Origem:** decisões de produto do usuário (nov/2026), válidas para **todos** os apps mobile/PWA de `D:\apps` (não só o ailow-cloud). *(adaptação do harness, não vem do curso)*
 
 ## Por quê
 

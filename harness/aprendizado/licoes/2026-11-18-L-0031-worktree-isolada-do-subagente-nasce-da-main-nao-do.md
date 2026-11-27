@@ -9,7 +9,7 @@ escopo: harness
 categoria: ia
 regras: IA-*, GIT-*
 status: verificar
-dono: orquestrador (agente) / Pedro
+dono: orquestrador (agente) / usuário master
 prazo_acao: 2026-11-18
 verificar_em: 2026-12-18
 nivel_acao: padronizar
@@ -40,7 +40,7 @@ O orquestrador lançou o subagente com `isolation: worktree` supondo que a workt
 
 ## 3. Por que houve diferença? (fatores contribuintes)
 - A ferramenta não deixa escolher o commit-base da worktree isolada; o comportamento não estava documentado no harness.
-- Trabalho encadeado com PRs ainda não mergeados (o Pedro estava fora) torna o branch-base diferente da `main`.
+- Trabalho encadeado com PRs ainda não mergeados (o usuário estava fora) torna o branch-base diferente da `main`.
 - A pré-condição no prompt (L-0010 + commit esperado) foi o que pegou o problema.
 
 ## 4. O que manter / o que melhorar?

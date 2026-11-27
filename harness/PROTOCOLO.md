@@ -19,7 +19,7 @@ Curso irmão **IA Generativa 4.0** (pack em `metodologias/ia-generativa-40/`): p
 | **Templates** | [`templates/`](templates/) | Arquivos prontos para copiar (ADR, PR, README, runbook, CI, Docker, SLO…) |
 | **Referência** | [`reference/`](reference/) | Rastreabilidade curso→regra, **ponte FullCycle↔IA Generativa**, leituras, ressalvas, projeto de referência |
 | **Fontes brutas (FullCycle)** | `modules/`, `auloes/`, `bibliography/` | Espelho textual do LMS FullCycle (não editar; consultar quando a regra não bastar) |
-| **Metodologias (outros cursos)** | [`metodologias/`](metodologias/README.md) | Packs importados (inventário/transcripts); **não** são regras até destilar em `practices/` — ver INDEX + SOURCE de cada slug |
+| **Metodologias (outros cursos)** | `metodologias/` *(local)* | Packs importados (inventário/transcripts); **não** são regras até destilar em `practices/` — ver INDEX + SOURCE de cada slug |
 | **ADRs do harness** | [`docs/adr/`](docs/adr/) | Decisões estruturais do próprio harness (ex.: onde vivem packs de curso) |
 
 **Convenção de força das regras** (em todos os arquivos de `practices/`):
@@ -69,7 +69,7 @@ Sempre: este arquivo + [`practices/ai-assistant.md`](practices/ai-assistant.md) 
 | **Performance / escala / lentidão** | 11 performance, 09 observabilidade | [`incidente`](checklists/incidente.md) (se em produção) |
 | **Incidente em produção** | 08 entrega (pós-incidente, runbook), 09 observabilidade, 12 IA (sanitização) | [`incidente`](checklists/incidente.md) |
 | **Documentação / README / ADR / contrato** | 10 arquitetura+docs | [`pr-review`](checklists/pr-review.md) |
-| **Importar curso / pack de metodologia** | 10 arquitetura+docs (ADR se mudar layout), 12 IA | [`metodologias/README.md`](metodologias/README.md) + linha em [`metodologias/INDEX.md`](metodologias/INDEX.md) |
+| **Importar curso / pack de metodologia** | 10 arquitetura+docs (ADR se mudar layout), 12 IA | `metodologias/README.md` *(local)* + linha em `metodologias/INDEX.md` *(local)* |
 | **Feature GenAI / RAG / MCP / n8n / agente de produto** | 12 IA + 07/10/13 conforme impacto; **não** tratar pack como regra | [`reference/ponte-fullcycle-ia-generativa.md`](reference/ponte-fullcycle-ia-generativa.md) + [`sessao-ia`](checklists/sessao-ia.md) + pack só nos módulos citados |
 | **Revisão de PR (humana ou IA)** | 05 CI (§revisão), 03, 04 | [`pr-review`](checklists/pr-review.md) |
 | **Qualquer sessão com IA** | 12 IA | [`sessao-ia`](checklists/sessao-ia.md) |
@@ -152,7 +152,7 @@ O curso é claro: *"a IA substitui parte da digitação, não a engenharia"* —
 8. **IA comenta, humano aprova**: review automático nunca é aprovação.
 9. **Decisão arquitetural ≠ delegável**: oferecer **alternativas e contraponto**, não "a melhor"; a decisão vira ADR assinado pelo humano.
 10. **Honestidade de resultado**: reportar teste falhando, passo pulado ou dúvida pendente; nada de "deve estar ok".
-11. **Handoff**: ao encerrar sessão longa, deixar estado, pendências e prompt de retomada (padrão já usado no `sgi-copel`: `HANDOFF.md`).
+11. **Handoff**: ao encerrar sessão longa, deixar estado, pendências e prompt de retomada (padrão já usado no `erp-referencia`: `HANDOFF.md`).
 12. **O agente é um ator auditável (AUD-96)**: usa credencial de escopo mínimo, **sem acesso permanente a produção**, nunca altera produção fora de PR aprovado por humano, e deixa rastro (PR/commit/log) de tudo o que fez. Não cria, amplia ou compartilha acessos/contas, rotinas agendadas ou integrações sem pedido explícito e sem atualizar os inventários.
 13. **O agente aprende com as próprias falhas (MC-13/14/19)**: segue as `aprendizado/licoes-ativas.md` carregadas na sessão; antes de começar trabalho numa categoria, consulta as lições dela; quando for corrigido pelo usuário, ou quando algo falhar, registra a lição (ou incrementa a recorrência) **antes de encerrar a sessão** e propõe a ação de maior nível possível (eliminar > automatizar > padronizar > documentar > orientar). Análise sempre sem culpa.
 
@@ -177,6 +177,6 @@ Se uma regra gera falso positivo recorrente (>50% dos achados descartados), a re
 
 - **Motor de melhoria:** o ciclo da prática 14 (`MC-*`) é o mecanismo oficial de evolução do harness — lições em `aprendizado/`, mudanças registradas no `CHANGELOG.md`, revisões semanal, mensal e trimestral, poda de regras (MC-18). Depois de qualquer mudança no harness: `node harness/scripts/check-harness.mjs`.
 - O harness é **código**: muda por PR, com motivo. Regra nova nasce de incidente, retrospectiva ou nova aula, citando a fonte.
-- Cada lição de projeto real (ex.: `sgi-copel`) que for generalizável **volta** para `practices/` (e sai do app).
+- Cada lição de projeto real (ex.: `erp-referencia`) que for generalizável **volta** para `practices/` (e sai do app).
 - Revisão trimestral: regras que ninguém cumpre → ou viram automação (gate) ou são removidas.
 - Não copiar material bruto do LMS para dentro de apps; citar o harness.

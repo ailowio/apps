@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: testes
 regras: TEST-12
 status: verificar
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-11
 verificar_em: 2026-12-10
 nivel_acao: padronizar
@@ -54,7 +54,7 @@ Pergunte "como" a situação levou a isso (ferramenta, informação disponível,
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
 | 1 | Corrigir o teste (filtrar por nome) e rodar a suíte 3x | correção | mitigar | — | agente | 2026-11-11 | feito |
 | 2 | Regra no CLAUDE.md do app: teste de integração nunca conta linhas globais | corretiva | prevenir | padronizar | agente | 2026-11-11 | feito |
-| 3 | Avaliar banco/schema isolado por arquivo de teste (eliminaria a classe de falha) | corretiva | prevenir | eliminar | Pedro | 2026-12-10 | aberta |
+| 3 | Avaliar banco/schema isolado por arquivo de teste (eliminaria a classe de falha) | corretiva | prevenir | eliminar | usuário master | 2026-12-10 | aberta |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: nenhuma falha intermitente por estado compartilhado até 2026-12-10; decidir a ação 3.

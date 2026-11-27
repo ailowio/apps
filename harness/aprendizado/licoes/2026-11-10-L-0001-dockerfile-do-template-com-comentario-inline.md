@@ -9,7 +9,7 @@ escopo: harness
 categoria: docker
 regras: ENV-02, ENV-08
 status: em-acao
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-30
 verificar_em: 2026-12-07
 nivel_acao: automatizar
@@ -37,7 +37,7 @@ A primeira versão do Dockerfile foi escrita com comentários na mesma linha das
 | # | Ação (verificável) | Correção ou corretiva | Tipo | Nível | Dono | Prazo | Status |
 |---|--------------------|-----------------------|------|-------|------|-------|--------|
 | 1 | Reescrever o Dockerfile com comentários em linha própria + aviso no topo | correção | mitigar | padronizar | agente | 2026-11-10 | feito |
-| 2 | Validação automática dos templates: `hadolint` no Dockerfile e `actionlint` no workflow de CI, com script em `harness/scripts/` e rodada no `check-harness` | corretiva | detectar | automatizar | Pedro (execução: agente) | 2026-11-30 | aberta |
+| 2 | Validação automática dos templates: `hadolint` no Dockerfile e `actionlint` no workflow de CI, com script em `harness/scripts/` e rodada no `check-harness` | corretiva | detectar | automatizar | usuário master (execução: agente) | 2026-11-30 | aberta |
 
 ## 6. Verificação de eficácia
 - Como saber: reintroduzir um comentário inline no template → a validação falha.

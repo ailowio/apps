@@ -1,6 +1,6 @@
 # 13 · Auditoria de sistemas e governança de TI (`AUD`)
 
-**Origem:** NÃO vem do curso FullCycle — vem de pesquisa externa (ver [`../reference/auditoria-fontes.md`](../reference/auditoria-fontes.md), que diz o que foi verificado e o que não foi). Motivação: visita do auditor de sistemas Lucas Batista, que pediu alinhamento a **4 pilares**:
+**Origem:** NÃO vem do curso FullCycle — vem de pesquisa externa (ver [`../reference/auditoria-fontes.md`](../reference/auditoria-fontes.md), que diz o que foi verificado e o que não foi). Motivação: visita de um auditor de sistemas, que pediu alinhamento a **4 pilares**:
 
 1. **Acessos** a programas e dados
 2. **Gerenciamento de mudanças** (versionamento, Git etc.)

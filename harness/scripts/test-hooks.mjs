@@ -39,7 +39,7 @@ guard("Bash: git check-ignore -v .env", A, "Bash", "command", `git check-ignore 
 guard("Bash: git status", A, "Bash", "command", "git status --short", false);
 guard("Bash: git diff .env (imprimiria conteúdo)", A, "Bash", "command", `git diff ${ENV}`, true);
 guard("Bash: npm run envcheck && echo dotenv", A, "Bash", "command", "npm run envcheck && echo dotenv", false);
-guard("FORA de D:\\apps: Read .env", `C:${B}Users${B}pedro`, "Read", "file_path", `C:${B}x${B}${ENV}`, false);
+guard("FORA de D:\\apps: Read .env", `C:${B}Users${B}usuario`, "Read", "file_path", `C:${B}x${B}${ENV}`, false);
 
 console.log("— session-start (SessionStart) —");
 const ss = (name, cwd, expect) => {
@@ -54,7 +54,7 @@ const ss = (name, cwd, expect) => {
 ss("cwd D:\\apps", A, "context");
 ss("cwd D:\\apps\\harness", `${A}${B}harness`, "context");
 ss("cwd app sem tier/CLAUDE.md (D:\\apps\\_nao_existe)", `${A}${B}_nao_existe`, "warn");
-ss("cwd fora de D:\\apps", `C:${B}Users${B}pedro`, "silent");
+ss("cwd fora de D:\\apps", `C:${B}Users${B}usuario`, "silent");
 
 console.log("— session-start: resumo do registro de lições —");
 {
@@ -77,7 +77,26 @@ pa("\"não era isso que eu pedi\"", A, "não era isso que eu pedi", true);
 pa("\"deu erro de novo no deploy\"", A, "deu erro de novo no deploy", true);
 pa("\"crie a tela de cadastro\" (neutro)", A, "crie a tela de cadastro de clientes", false);
 pa("\"gere o pdf\" (neutro)", A, "gere o pdf para whatsapp", false);
-pa("falha fora de D:\\apps", `C:${B}Users${B}pedro`, "quebrou tudo", false);
+pa("falha fora de D:\\apps", `C:${B}Users${B}usuario`, "quebrou tudo", false);
+
+console.log("— clone em outra pasta (ADR-002): a raiz vem da localização do script —");
+{
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "harness-clone-"));
+  const sd = path.join(raiz, "harness", "scripts");
+  fs.mkdirSync(sd, { recursive: true });
+  for (const f of ["session-start.mjs", "guard-env.mjs", "prompt-aprendizado.mjs", "licoes.mjs"]) fs.copyFileSync(path.join(dir, f), path.join(sd, f));
+  const runC = (script, payload) => spawnSync("node", [path.join(sd, script)], { input: JSON.stringify(payload), encoding: "utf8" });
+  const casos = [
+    ["start  clone: contexto do harness", runC("session-start.mjs", { cwd: raiz }).stdout.includes("HARNESS ATIVO")],
+    ["guard  clone: bloqueia Read .env", runC("guard-env.mjs", { cwd: raiz, tool_name: "Read", tool_input: { file_path: path.join(raiz, ENV) } }).stdout.includes('"permissionDecision":"deny"')],
+    ["prompt clone: lembra a lição", runC("prompt-aprendizado.mjs", { cwd: raiz, prompt: "isso está errado, quebrou o build" }).stdout.includes("MC-01/MC-14")],
+    ["start  clone: fora do clone fica calado", runC("session-start.mjs", { cwd: os.tmpdir() }).stdout === ""],
+  ];
+  for (const [n, ok] of casos) { if (!ok) fail++; console.log(`${ok ? "OK  " : "FAIL"} ${n}`); }
+  fs.rmSync(raiz, { recursive: true, force: true });
+}
 
 console.log("— licoes.mjs —");
 {

@@ -1,6 +1,6 @@
 # Fontes da prática de melhoria contínua (`MC`) — o que foi verificado
 
-Pesquisa feita em 2026-11-10, a pedido do Pedro: "as falhas devem virar aprendizado; o harness deve ter um mecanismo de melhoria constante".
+Pesquisa feita em 2026-11-10, a pedido do usuário: "as falhas devem virar aprendizado; o harness deve ter um mecanismo de melhoria constante".
 
 **Legenda (obrigatória — L-0005):** ✅ verificado na fonte · 🟡 fonte secundária · ⚠️ não verificado / adaptação do harness.
 

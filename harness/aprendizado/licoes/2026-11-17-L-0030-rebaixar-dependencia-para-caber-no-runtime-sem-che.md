@@ -9,7 +9,7 @@ escopo: app:ailow-index
 categoria: seguranca
 regras: ENV-19, SEC-10
 status: em-acao
-dono: Pedro
+dono: usuário master
 prazo_acao: 2026-11-24
 verificar_em: 2026-12-01
 nivel_acao: automatizar
@@ -58,7 +58,7 @@ publicado; o problema foi pego pelo `npm audit` logo depois da instalação.
 | # | Ação (verificável) | Correção ou corretiva | Tipo (prevenir/detectar/mitigar) | Nível (MC-07) | Dono | Prazo | Status |
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
 | 1 | Job `seguranca-sca` (`npm audit --audit-level=high`) no CI do ailow-index reprova a 7.3.8 | corretiva | detectar | automatizar | agente | 2026-11-17 | feito (arquivo `.github/workflows/ci.yml`) |
-| 2 | Atualizar o Node local para ≥ 22.23.4 e subir o `astro` para 7.4.12; `npm audit` sem `high` | correção | mitigar | eliminar | Pedro | 2026-11-24 | aberta |
+| 2 | Atualizar o Node local para ≥ 22.23.4 e subir o `astro` para 7.4.12; `npm audit` sem `high` | correção | mitigar | eliminar | usuário master | 2026-11-24 | aberta |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: `npm audit --audit-level=high` verde no ailow-index antes do deploy (S07).

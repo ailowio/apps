@@ -2,7 +2,7 @@
 
 - **Status:** aceito
 - **Data:** 2026-11-23
-- **Decisores:** Pedro
+- **Decisores:** usuário master
 - **Tier do app:** A (harness de uso real)
 - **Regras do harness relacionadas:** ARQ-08, ARQ-09, DOC-01, DOC-02
 

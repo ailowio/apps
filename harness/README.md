@@ -11,15 +11,17 @@ Base de práticas, checklists e templates que **todo app** em `D:\apps\<app>\` h
 | Pasta / arquivo | Conteúdo |
 |-----------------|----------|
 | [`PROTOCOLO.md`](PROTOCOLO.md) | **Leitura obrigatória**: roteamento, tiers, fases com gates, DoD, protocolo de exceção |
+| [`onboarding/`](onboarding/README.md) | **Para quem está começando:** roteiros de `/comecar` (onboarding → PRD), `/proximo-passo` (trilha guiada) e `/preparar-ambiente` (fichas de instalação para leigos), catálogo de projetos e glossário |
+| [`skills/`](skills/CATALOGO.md) | **Central de skills curadas** (públicas + referência a terceiros; privadas só no disco local) · `node harness/scripts/skills.mjs instalar --dry-run` |
 | [`practices/`](practices/README.md) | 14 práticas com **regras de ID** (`PROC`, `GIT`, `CODE`, `TEST`, `CI`, `ENV`, `SEC`, `OPS`, `OBS`, `ARQ/DOC`, `PERF`, `IA`, **`AUD`**, **`MC`**) |
 | [`checklists/`](checklists/) | `novo-app` · `nova-feature` (+bugfix/refator) · `pr-review` · `release` · `incidente` · `sessao-ia` · **`auditoria`** · **`aprendizado`** |
 | [`templates/`](templates/) | ADR · PR · README · runbook · postmortem · threat model · SLO · feature flag · prompts de IA · `CLAUDE.md` de app · CI · Docker/Compose · `.env.example` · k6 · OpenAPI · **`licao-aprendida`** · **`revisao-periodica`** · **`auditoria/`** (matriz de acessos, revisão de acessos, registro de mudança, inventário de rotinas, inventário de interfaces, matriz de controles) |
 | [`aprendizado/`](aprendizado/README.md) | **Registro de lições** (`licoes/`, uma por falha real) e **lições ativas** para agentes (carregadas em toda sessão) |
 | [`CHANGELOG.md`](CHANGELOG.md) | Histórico de versões do harness, cada mudança ligada à lição/decisão que a motivou |
 | [`reference/`](reference/) | rastreabilidade curso→regra · **[ponte FullCycle ↔ IA Generativa](reference/ponte-fullcycle-ia-generativa.md)** (apps + padrões P-RAG/MCP/AUTO/AGT) · ressalvas · leituras · projeto de referência · fontes de auditoria/MC |
-| [`metodologias/`](metodologias/README.md) | Packs de **outros cursos** (não FullCycle): inventário + transcripts · índice em [`metodologias/INDEX.md`](metodologias/INDEX.md) · ADR-001 |
+| `metodologias/` *(local)* | Packs de **outros cursos** (não FullCycle): inventário + transcripts · índice em `metodologias/INDEX.md` *(local)* · ADR-001 |
 | [`docs/adr/`](docs/adr/) | ADRs do próprio harness |
-| [`adoption/`](adoption/sgi-copel.md) | diagnóstico de adoção no `sgi-copel` (leitura; backlog priorizado) |
+| [`adoption/`](adoption/erp-referencia.md) | diagnóstico de adoção no `erp-referencia` (leitura; backlog priorizado) |
 | [`glossary.md`](glossary.md) | glossário |
 | [`SOURCE.md`](SOURCE.md) | origem e política de uso do conteúdo **FullCycle** |
 
@@ -37,7 +39,7 @@ Base de práticas, checklists e templates que **todo app** em `D:\apps\<app>\` h
 
 | Pasta | O que é |
 |-------|---------|
-| [`metodologias/<slug>/`](metodologias/INDEX.md) | Pack por curso (SOURCE + MANIFEST + aulas/transcripts). Bancada de **vídeo/motion** continua em `D:\videos\_harness\base\`. |
+| `metodologias/<slug>/` *(local)* | Pack por curso (SOURCE + MANIFEST + aulas/transcripts). Bancada de **vídeo/motion** continua em `D:\videos\_harness\base\`. |
 
 ## Como o harness é aplicado
 
@@ -96,5 +98,5 @@ Detalhe em [`reference/rastreabilidade-curso.md`](reference/rastreabilidade-curs
 **Fora do curso — Melhoria contínua:** falhas viram aprendizado por um ciclo baseado em postmortem sem culpa (Google SRE), cultura generativa (Westrum/DORA), After Action Review, PDSA (Deming), ação corretiva com verificação de eficácia (ISO 9001 §10) e "mecanismos > boas intenções" — fontes em [`reference/melhoria-continua-fontes.md`](reference/melhoria-continua-fontes.md).
 
 - Versão do harness: **1.2.10** (2026-11-23) — histórico em [`CHANGELOG.md`](CHANGELOG.md)
-- Adotado por: `sgi-copel` (diagnóstico em `adoption/`; nenhuma alteração feita no repo).
+- Adotado por: `erp-referencia` (diagnóstico em `adoption/`; nenhuma alteração feita no repo).
 - Uso pessoal de aluno matriculado: não republicar o material bruto (`SOURCE.md`).

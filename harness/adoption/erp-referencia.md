@@ -1,11 +1,11 @@
-# Adoção do harness no `sgi-copel` (diagnóstico de leitura)
+# Adoção do harness no `erp-referencia` (diagnóstico de leitura)
 
-> **Escopo:** leitura apenas — nada no `sgi-copel` foi alterado. Repo: `C:\Users\pedro\Desktop\Ailow Technologies\apps\sgi-copel` (v2.454.0, ~3.476 arquivos TS/TSX, 591 arquivos de teste, 580 migrations, 96 Edge Functions, 519 commits no log local).
+> **Escopo:** leitura apenas — nada no `erp-referencia` foi alterado. Repo: `<pasta local do app>` (v2.454.0, ~3.476 arquivos TS/TSX, 591 arquivos de teste, 580 migrations, 96 Edge Functions, 519 commits no log local).
 > **Tier sugerido: B** (financeiro, NF-e/cobrança via Asaas, multiusuário, dados de clientes, indústria em produção).
 > **Método:** inspeção de `AGENTS.md`, `HANDOFF.md`, `.github/workflows/qualidade.yml`, `package.json`, `.cursor/`, `docs/`, estrutura de testes e migrations. Itens "não verificável" exigem checar a plataforma (ex.: GitHub Settings).
 > **GenAI / RAG / n8n / agentes:** hipóteses de aplicação (não backlog) na ponte [`../reference/ponte-fullcycle-ia-generativa.md`](../reference/ponte-fullcycle-ia-generativa.md) §4.
 
-## 1. O que o `sgi-copel` já faz (e valida o harness)
+## 1. O que o `erp-referencia` já faz (e valida o harness)
 
 | Prática do harness | Evidência no repo |
 |--------------------|-------------------|
@@ -22,7 +22,7 @@
 | SemVer + CHANGELOG (GIT-13, DOC-10) | CHANGELOG ~320 KB (Keep a Changelog), um bump por feature |
 | RLS no banco (SEC-04) | 101 migrations habilitam RLS |
 | Documentação por domínio/módulo (DOC-01) | `docs/modulos/*`, `docs/<modulo>-v2/*`, design system |
-| Qualidade de sessão (IA) | Skills pessoais do Pedro (nível usuário, não ficam no repo): `pre-production-audit`, `sgi-quality-security-gate`, `sgi-module-v2-upgrade`, `copel-context`, `execucao-em-sessoes`; no repo: `.cursor/skills/{asaas-sgi-rastreabilidade,versionamento-de-pendencias}` |
+| Qualidade de sessão (IA) | Skills pessoais do usuário (nível usuário, não ficam no repo): `pre-production-audit`, `sgi-quality-security-gate`, `sgi-module-v2-upgrade`, `contexto-do-app`, `execucao-em-sessoes`; no repo: `.cursor/skills/{asaas-sgi-rastreabilidade,versionamento-de-pendencias}` |
 
 > Muito do que o curso ensina **já é praticado** — o harness consolida e dá IDs. O ganho está nas lacunas abaixo.
 
@@ -70,12 +70,12 @@
 9. Testes de autorização A×B nas policies RLS mais sensíveis (financeiro).
 10. E2E (Playwright, poucos) nos 3–5 fluxos de maior risco; k6 nas rotas/relatórios pesados.
 
-## 5. Lições do `sgi-copel` que **voltam** para o harness
+## 5. Lições do `erp-referencia` que **voltam** para o harness
 - Granularidade de versão por feature + CHANGELOG detalhado funciona bem para sistema em evolução contínua (GIT-13, nota).
 - `AGENTS.md` com regras de **áreas protegidas** ("não tocar v1", "não reativar Conta Azul") é o melhor antídoto contra efeito colateral de agente → incluído em `templates/app-CLAUDE.md`.
 - Specs + planos + handoff por sessão reduzem perda de contexto → PROTOCOLO §6.11.
 - Regra "ao tocar legado desligado, retirar em vez de estender" → candidata a CODE-xx quando houver 2º caso em outro app.
-- Skills (`copel-context` etc.) funcionam como "harness local" por app: manter o padrão **harness global (`D:\apps\harness`) + contexto de app (`CLAUDE.md`/`AGENTS.md`/skills)**. Considerar versionar no repo do app as skills que hoje são só de nível usuário, para não dependerem da máquina.
+- Skills (`contexto-do-app` etc.) funcionam como "harness local" por app: manter o padrão **harness global (`D:\apps\harness`) + contexto de app (`CLAUDE.md`/`AGENTS.md`/skills)**. Considerar versionar no repo do app as skills que hoje são só de nível usuário, para não dependerem da máquina.
 
 ## 6. Como usar este documento
 Tratar como backlog de uma "versão 2.x de qualidade": cada item vira issue/PR pequena com o checklist `nova-feature`. Reavaliar este diagnóstico a cada trimestre (PROTOCOLO §8).

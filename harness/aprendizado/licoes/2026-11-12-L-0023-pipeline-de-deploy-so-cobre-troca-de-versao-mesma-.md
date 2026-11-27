@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: deploy
 regras: OPS-04, OPS-05, OPS-11
 status: verificar
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-20
 verificar_em: 2026-12-10
 nivel_acao: automatizar
@@ -39,7 +39,7 @@ Para uma medição pontual (S14e) a stack deveria receber limites de CPU maiores
 - Dois runs do `Deploy` da **mesma tag** `v1.0.1` (só para mudar limites) terminaram com "reversão NÃO confirmada" (exit 21), embora a produção estivesse de pé.
 - 1º run: o limite do `db` mudou junto com o da `api`; o `db` reiniciou, a nova tarefa da `api` não resolveu o nome `db` (`EAI_AGAIN`), saiu com código 1 e o Swarm reverteu só a `api` (`rollback_completed`). Funcionou como projetado.
 - 2º run: `api` e `db` já estavam como pedido, mas o script esperou 300 s: com a mesma tag o `web` não muda e nunca fica `UpdateStatus=completed`.
-- Em ambos o script não tentou reverter, pois a "tag anterior" era igual à pedida, e ao ver `rollback_started` saiu sem esperar `rollback_completed`. Impacto: 3 aprovações do Pedro, ~15 min, nenhuma indisponibilidade relevante nem perda de dado (backup pré-deploy a cada run).
+- Em ambos o script não tentou reverter, pois a "tag anterior" era igual à pedida, e ao ver `rollback_started` saiu sem esperar `rollback_completed`. Impacto: 3 aprovações do usuário, ~15 min, nenhuma indisponibilidade relevante nem perda de dado (backup pré-deploy a cada run).
 
 ## 3. Por que houve diferença? (fatores contribuintes)
 - O `deploy.sh` e o `deploy-test.sh` foram desenhados e testados só para **troca de versão** (tag nova); mesma tag e mudança só de configuração nunca foram caso de teste.
@@ -53,9 +53,9 @@ Para uma medição pontual (S14e) a stack deveria receber limites de CPU maiores
 ## 5. Ações
 | # | Ação (verificável) | Correção ou corretiva | Tipo (prevenir/detectar/mitigar) | Nível (MC-07) | Dono | Prazo | Status |
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
-| 1 | Corrigir `ops/deploy/deploy.sh` com teste primeiro (casos em `scripts/deploy-test.sh`: mesma tag; reversão do Swarm; `db` e `api` em passos separados) | corretiva | prevenir | automatizar | Pedro (execução: agente) | 2026-11-20 | feita: 3 cenários (vermelho 3 falhas → verde 38/38; canário ok); o caso "`db` e `api` separados" ficou como regra documentada, não automatizada |
-| 2 | Registrar a limitação e a regra "limite/imagem do `db` não vai junto com a `api`" em `rollback.md` e `deploy.md` | corretiva | mitigar | documentar | Pedro (execução: agente) | 2026-11-13 | feita (PR da S14e) |
-| 3 | Lição ativa nº 17 | corretiva | prevenir | orientar | Pedro (execução: agente) | 2026-11-13 | feita |
+| 1 | Corrigir `ops/deploy/deploy.sh` com teste primeiro (casos em `scripts/deploy-test.sh`: mesma tag; reversão do Swarm; `db` e `api` em passos separados) | corretiva | prevenir | automatizar | usuário master (execução: agente) | 2026-11-20 | feita: 3 cenários (vermelho 3 falhas → verde 38/38; canário ok); o caso "`db` e `api` separados" ficou como regra documentada, não automatizada |
+| 2 | Registrar a limitação e a regra "limite/imagem do `db` não vai junto com a `api`" em `rollback.md` e `deploy.md` | corretiva | mitigar | documentar | usuário master (execução: agente) | 2026-11-13 | feita (PR da S14e) |
+| 3 | Lição ativa nº 17 | corretiva | prevenir | orientar | usuário master (execução: agente) | 2026-11-13 | feita |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: o `deploy-test.sh` ganha os casos (vermelho antes, verde depois) e um deploy real de mudança só de configuração termina com exit 0.

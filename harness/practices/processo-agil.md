@@ -44,7 +44,7 @@
 ### Fatiar uma entrega (lote pequeno)
 - Fatiar por **comportamento observável**, não por camada técnica ("cadastrar produto com validação", não "criar tabela").
 - Cada fatia deve poder ser **deployada desligada** (flag) e **revertida** sozinha.
-- Trabalho grande: sessões numeradas encadeadas com handoff (padrão do `sgi-copel`) — ver skill `execucao-em-sessoes`.
+- Trabalho grande: sessões numeradas encadeadas com handoff (padrão do `erp-referencia`) — ver skill `execucao-em-sessoes`.
 
 ### Retrospectiva sem culpa (3 perguntas)
 O que aconteceu? O que nos atrasou? O que mudamos na próxima semana (ação com dono e prazo)?

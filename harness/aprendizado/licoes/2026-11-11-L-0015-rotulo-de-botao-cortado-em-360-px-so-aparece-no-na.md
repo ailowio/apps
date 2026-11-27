@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: testes
 regras: TEST-01, CODE-01
 status: em-acao
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-16
 verificar_em: 2026-12-10
 nivel_acao: automatizar
@@ -56,7 +56,7 @@ Toda tela cabe em 360 × 640 sem texto cortado (DS: alvos ≥ 48 px, nome nunca 
 | # | Ação (verificável) | Correção ou corretiva | Tipo (prevenir/detectar/mitigar) | Nível (MC-07) | Dono | Prazo | Status |
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
 | 1 | Corrigir os 3 rótulos cortados da S08 (PR da S08) | correção | mitigar | — | agente | 2026-11-11 | feito |
-| 2 | E2E Playwright no repositório (S13): percorre as telas em 360 × 640 nos 2 temas e reprova com texto cortado, rolagem horizontal ou alvo < 48 px | corretiva | detectar | automatizar | Pedro (execução: agente) | 2026-11-16 | aberta |
+| 2 | E2E Playwright no repositório (S13): percorre as telas em 360 × 640 nos 2 temas e reprova com texto cortado, rolagem horizontal ou alvo < 48 px | corretiva | detectar | automatizar | usuário master (execução: agente) | 2026-11-16 | aberta |
 | 3 | Até a ação 2: lição ativa "botões lado a lado em 360 px" | corretiva | prevenir | orientar | agente | 2026-11-11 | feito |
 | 4 | ailow-index: E2E que mede o fim de cada ícone contra o **fim da área visível do conteúdo e o topo do rodapé** (não contra a janela), em 360x640 e 1280x800 (`e2e/f0-trilha-rapida.e2e.ts`); vermelho antes da correção (628 > 584 px; 728 > 704 px) | corretiva | detectar | automatizar | agente | 2026-11-20 | feito |
 | 5 | Regra para a lição ativa 12: "dentro da janela" não é "visível"; medir contra o contêiner que recorta e contra o que fica por cima (rodapé, barra fixa) | corretiva | prevenir | orientar | agente | 2026-11-20 | feito |

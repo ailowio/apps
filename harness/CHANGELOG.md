@@ -2,9 +2,38 @@
 
 Toda mudança no harness entra aqui, ligada à lição (`L-NNNN`), decisão ou fonte que a motivou (MC-12). Versão no formato `MAJOR.MINOR`: MINOR para práticas/regras/mecanismos novos; MAJOR para mudança que altera o protocolo de forma incompatível.
 
+## [1.3.0] — 2026-11-26 · Onboarding `/comecar` e central de skills (ADR-002)
+### Adicionado
+- **ADR-002** + spec (`docs/specs/2026-11-26-onboarding-e-central-de-skills-design.md`).
+- **`onboarding/`**: roteiros `comecar.md` (onboarding → PRD → app criado), `proximo-passo.md` (trilha guiada pelas fases do PROTOCOLO §4), `preparar-ambiente.md`, 7 fichas de instalação para leigos (`ambiente/`), catálogo de projetos e glossário para iniciantes.
+- Comandos por ferramenta, todos apontando para os roteiros:
+  - `.claude/skills/{comecar,start,preparar-ambiente,proximo-passo}`
+  - `.agents/skills/` (Codex e Cursor)
+  - `.gemini/commands/*.toml`
+  - `AGENTS.md` e `GEMINI.md` na raiz (gatilho "começar" para qualquer ferramenta)
+- Templates `prd.md`, `progresso.md` e `claude-settings.json` (hooks com `${CLAUDE_PROJECT_DIR}`).
+- **Central de skills** `skills/`:
+  - 3 públicas anonimizadas e 6 de terceiros por referência (`terceiros.json`), com `CATALOGO.md` gerado;
+  - privadas em `_privadas/` (gitignored);
+  - `scripts/skills.mjs` (`inventario`, `instalar --dry-run`, `importar` com bloqueio de dado privado, `catalogo`, `verificar`) + `test-skills.mjs`.
+- `check-harness.mjs` §5–8, com as funções em `scripts/lib/verificacoes.mjs` + `test-harness.mjs`:
+  - §5 reprova link publicado para pasta gitignored;
+  - §6 reprova termo privado (lista local `.termos-privados.txt`), e-mail ou pasta de usuário;
+  - §7 confere os comandos de onboarding e as fichas;
+  - §8 confere as skills e o catálogo.
+### Alterado
+- Hooks (`session-start`, `guard-env`, `prompt-aprendizado`) derivam a raiz da localização do script, em vez de `D:\apps` fixo: funcionam num clone em qualquer pasta. Comportamento em `D:\apps` inalterado (testes novos em `test-hooks.mjs`).
+- Fase 0 do repo público:
+  - nome do usuário master, cliente, auditor e caminhos locais anonimizados;
+  - diagnóstico de adoção renomeado para `adoption/erp-referencia.md`;
+  - links para `metodologias/` (local) viram texto.
+- `.gitignore` ignora toda pasta nova de primeiro nível (app tem repo próprio).
+- README da raiz com "Comece aqui".
+- `CLAUDE.md` ganha a linha do gatilho do onboarding.
+
 ## [1.2.10] — 2026-11-23 · Ponte FullCycle ↔ IA Generativa
 ### Adicionado
-- [`reference/ponte-fullcycle-ia-generativa.md`](reference/ponte-fullcycle-ia-generativa.md): mapa dos dois cursos, padrões **P-RAG / P-MCP / P-AUTO / P-AGT / P-COST**, aplicações em ailow-cloud / pulse / index / sgi-copel, backlog de destilação.
+- [`reference/ponte-fullcycle-ia-generativa.md`](reference/ponte-fullcycle-ia-generativa.md): mapa dos dois cursos, padrões **P-RAG / P-MCP / P-AUTO / P-AGT / P-COST**, aplicações em ailow-cloud / pulse / index / erp-referencia, backlog de destilação.
 - Roteamento no `PROTOCOLO.md` (feature GenAI); links em README, rastreabilidade, `IA-*`, checklist sessão-IA, glossário, `metodologias/INDEX`.
 ### Nota
 - Pack continua fonte bruta; ponte **não** cria IDs novos ainda — destilar sob demanda com app âncora.
@@ -37,7 +66,7 @@ Toda mudança no harness entra aqui, ligada à lição (`L-NNNN`), decisão ou f
 
 ## [1.2.5] — 2026-11-13 · Lições da S14c do Ailow Cloud (VPS)
 ### Adicionado
-- Lição **L-0021** (passo manual do Pedro em outro terminal: credencial OAuth do tipo errado e envio à VPS preso no PowerShell) e lição ativa 15 (`aprendizado/licoes-ativas.md`): dividir o que só o humano faz do que o agente faz pelo próprio canal, dizer o tipo exato da credencial e entregar scripts que mostram o passo e o que fazer se travar.
+- Lição **L-0021** (passo manual do usuário em outro terminal: credencial OAuth do tipo errado e envio à VPS preso no PowerShell) e lição ativa 15 (`aprendizado/licoes-ativas.md`): dividir o que só o humano faz do que o agente faz pelo próprio canal, dizer o tipo exato da credencial e entregar scripts que mostram o passo e o que fazer se travar.
 
 ## [1.2.4] — 2026-11-11 · Lições da S07 do Ailow Cloud (Produtos)
 ### Adicionado
@@ -80,4 +109,4 @@ Toda mudança no harness entra aqui, ligada à lição (`L-NNNN`), decisão ou f
 ## [1.0] — 2026-11-10 · Base do curso FullCycle 4.0
 ### Adicionado
 - `PROTOCOLO.md` (gate de leitura, tiers S/A/B, ciclo de vida, DoD, regras do agente, exceções).
-- Práticas 01–12 com regras de ID, checklists, templates, referência (rastreabilidade, ressalvas, leituras, projeto de referência), diagnóstico do `sgi-copel`.
+- Práticas 01–12 com regras de ID, checklists, templates, referência (rastreabilidade, ressalvas, leituras, projeto de referência), diagnóstico do `erp-referencia`.

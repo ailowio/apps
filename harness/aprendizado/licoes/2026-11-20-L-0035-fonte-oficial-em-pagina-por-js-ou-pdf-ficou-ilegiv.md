@@ -9,7 +9,7 @@ escopo: app:ailow-index
 categoria: ia
 regras: IA-02, IA-05
 status: aberta
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-12-04
 verificar_em: 2026-12-18
 nivel_acao: padronizar
@@ -50,7 +50,7 @@ O WebFetch das páginas do Sebrae devolveu só o rodapé (conteúdo montado por 
 ## 5. Ações
 | # | Ação (verificável) | Correção ou corretiva | Tipo (prevenir/detectar/mitigar) | Nível (MC-07) | Dono | Prazo | Status |
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
-| 1 | Script `harness/scripts/ler-fonte.mjs <url>` que abre a página no Chromium do Playwright (espera a rede parar) e imprime o texto visível, com a data; PDF via `pdfjs-dist` se o Pedro aprovar a dependência | corretiva | prevenir | padronizar | Pedro (execução: agente) | 2026-12-04 | aberta |
+| 1 | Script `harness/scripts/ler-fonte.mjs <url>` que abre a página no Chromium do Playwright (espera a rede parar) e imprime o texto visível, com a data; PDF via `pdfjs-dist` se o usuário aprovar a dependência | corretiva | prevenir | padronizar | usuário master (execução: agente) | 2026-12-04 | aberta |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: a próxima sessão que precisar de fonte oficial (credenciamento, V14) lê a página do Sebrae/SENAI com o script e cita trecho + URL + data no PR.

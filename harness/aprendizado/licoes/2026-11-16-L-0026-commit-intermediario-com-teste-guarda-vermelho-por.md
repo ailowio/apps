@@ -52,7 +52,7 @@ Rodada 2 de UX (ailow-cloud, 2026-11-16, PR #35). O agente rodou só as suítes 
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
 | 1 | Corrigido no próprio PR #35 (rotas na lista, prefixo no proxy, testes ajustados) | correção | mitigar | — | agente | 2026-11-16 | feito |
 | 2 | Lição ativa: "rota/contrato/migração/proxy mudou → `npm run verify` (ou a suíte inteira da API) antes do commit e antes do navegador" | corretiva | prevenir | orientar | agente | 2026-11-16 | feito |
-| 3 | Proposta ao Pedro: hook de pre-commit no ailow-cloud que roda `verify` quando o diff toca `apps/api/src/**/rotas.ts`, `migrations/`, `packages/shared/` ou `vite.config.ts` (nível automatizar) | corretiva | prevenir | automatizar | Pedro | 2026-11-30 | aberta |
+| 3 | Proposta ao usuário: hook de pre-commit no ailow-cloud que roda `verify` quando o diff toca `apps/api/src/**/rotas.ts`, `migrations/`, `packages/shared/` ou `vite.config.ts` (nível automatizar) | corretiva | prevenir | automatizar | usuário master | 2026-11-30 | aberta |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: as próximas 3 sessões com mudança de API não têm commit com teste-guarda vermelho (conferir pelos runs do CI do PR).
