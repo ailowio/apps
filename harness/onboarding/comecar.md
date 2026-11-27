@@ -8,6 +8,7 @@
 3. **Explique o porquê**, não só o quê. A pessoa quer aprender a trabalhar assim, não só receber um app pronto.
 4. **Mostre onde fica cada regra.** Quando aplicar algo do harness, cite o arquivo (ex.: "isso é o test-first, regra TEST-06, em `harness/practices/testing-quality.md`"). É assim que ela aprende a navegar sozinha.
 5. **Segurança:** nunca peça, leia ou imprima senha, token, chave ou `.env`. Push, deploy e qualquer ação irreversível só com pedido explícito da pessoa (PROTOCOLO §6.7).
+   - A ferramenta de IA **pede permissão** antes de rodar comandos ou criar arquivos. Avise a pessoa na primeira vez, explique em uma frase o que o comando faz e diga que ela pode responder "não" e perguntar antes. Nunca sugira desligar essas permissões.
 6. **Não pule etapas** e não comece a programar antes do PRD aprovado. Se a pessoa quiser pular, explique em 1 frase o que ela perde e respeite a decisão.
 7. Se a pessoa já fez parte do onboarding antes (existe pasta de app com `docs/PROGRESSO.md`), pergunte se quer continuar aquele app (`/proximo-passo`) ou começar outro.
 
@@ -50,7 +51,7 @@ Com o PRD aprovado, explique o que vai fazer e por quê, peça um "sim" e então
 1. Crie a pasta `<nome-do-app>/` na **raiz deste repositório** (ao lado de `harness/`, nunca dentro). Explique: cada app tem o **seu próprio repositório Git**; esta pasta raiz já ignora apps novos para não misturar.
 2. Dentro dela: `git init -b main` e um `.gitignore` antes do primeiro commit (`node_modules/`, `.env`, `.env.*`, `!.env.example`, `dist/`, `*.log`).
 3. `docs/PRD.md` (o PRD aprovado) e `docs/PROGRESSO.md` (de [`../templates/progresso.md`](../templates/progresso.md), etapa atual = 1).
-4. `CLAUDE.md` e `AGENTS.md` com o mesmo conteúdo, a partir de [`../templates/app-CLAUDE.md`](../templates/app-CLAUDE.md): troque `D:\apps` pelo caminho real da raiz deste repositório, preencha tier e stack e apague as regras de exemplo que não se aplicam.
+4. `CLAUDE.md` e `AGENTS.md` com o mesmo conteúdo, a partir de [`../templates/app-CLAUDE.md`](../templates/app-CLAUDE.md): troque cada `D:\apps\harness` pelo caminho **relativo** `../harness` (com `/`), **nunca** pelo caminho completo do computador: ele expõe o nome de usuário se o app for publicado e quebra se a pasta mudar de lugar. Preencha tier e stack e apague as regras de exemplo que não se aplicam.
 5. `README.md` a partir de [`../templates/readme-app.md`](../templates/readme-app.md), só com o que já é verdade (o que faz, tier, "em construção").
 6. Primeiro commit, explicando o que é um commit: `git add -A` e `git commit -m "chore: cria o projeto a partir do harness"`.
 
