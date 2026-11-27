@@ -10,7 +10,9 @@ const run = (script, payload) =>
 
 const B = "\\";
 const ENV = "." + "env"; // evita o literal no fonte
-const A = `D:${B}apps`;
+// Raiz do repositório = onde este script está (D:\apps na máquina do usuário master; qualquer pasta num clone). ADR-002.
+const A = path.resolve(dir, "..", "..");
+const AF = A.replace(/\\/g, "/");
 let fail = 0;
 const guard = (name, cwd, tool, key, val, expectDeny) => {
   const r = run("guard-env.mjs", { cwd, tool_name: tool, tool_input: { [key]: val } });
@@ -23,7 +25,7 @@ const guard = (name, cwd, tool, key, val, expectDeny) => {
 console.log("— guard-env (PreToolUse) —");
 guard("Read D:\\apps\\.env", A, "Read", "file_path", `${A}${B}${ENV}`, true);
 guard("Read x\\.env.local", `${A}${B}x`, "Read", "file_path", `${A}${B}x${B}${ENV}.local`, true);
-guard("Read .env.production (forward slash)", "D:/apps", "Read", "file_path", `D:/apps/${ENV}.production`, true);
+guard("Read .env.production (forward slash)", AF, "Read", "file_path", `${AF}/${ENV}.production`, true);
 guard("Grep path = .env", A, "Grep", "path", `${A}${B}${ENV}`, true);
 guard("Bash: cat .env", A, "Bash", "command", `cat ${ENV}`, true);
 guard("Bash: cat /d/apps/.env | head", A, "Bash", "command", `cat /d/apps/${ENV} | head`, true);
