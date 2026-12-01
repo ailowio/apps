@@ -26,6 +26,7 @@ Toda mudança no harness entra aqui, ligada à lição (`L-NNNN`), decisão ou f
 - `test-hooks.mjs` deixa de assumir `D:\apps`.
 - `test-hooks.mjs` deixa de depender do registro real de lições e da data: os casos do `session-start` usam um registro controlado, com casos separados para "em dia" (sem aviso) e "vencida" (avisa) — L-0014.
 - `/comecar` grava no `CLAUDE.md` do app o caminho relativo `../harness`; o roteiro passa a explicar os pedidos de permissão da ferramenta.
+- `/preparar-ambiente` (e a etapa 2 do `/comecar`) tenta `py --version` no Windows e `python3 --version` no macOS/Linux antes de dizer que o Python não está instalado — L-0046, recorrência 2.
 ### Alterado
 - Hooks (`session-start`, `guard-env`, `prompt-aprendizado`) derivam a raiz da localização do script, em vez de `D:\apps` fixo: funcionam num clone em qualquer pasta. Comportamento em `D:\apps` inalterado (testes novos em `test-hooks.mjs`).
 - Fase 0 do repo público:

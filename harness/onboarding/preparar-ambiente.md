@@ -19,6 +19,8 @@ node --version
 npm --version
 python --version
 ```
+**No Windows**, se `python --version` falhar (ou disser "Python não foi encontrado" e sugerir a Microsoft Store), rode também `py --version` antes de concluir qualquer coisa: se ele responder, o Python **está** instalado e o comando nesta máquina é `py` (veja *Erros comuns* em [`ambiente/python.md`](ambiente/python.md)). No macOS e no Linux, tente `python3 --version`.
+
 Mostre uma tabela simples: ferramenta · instalada? · versão. Explique que "não reconhecido" só quer dizer que ainda não está instalada.
 
 ## Passo 2: instalar o que falta, nesta ordem
