@@ -29,3 +29,5 @@ apps/
 
 ## Origem e limites
 As práticas foram destiladas do curso FullCycle 4.0 / Geração Tech e de pesquisa própria (ver [`harness/SOURCE.md`](harness/SOURCE.md)). O material do curso é de uso pessoal e **não** é republicado aqui: links para `modules/`, `auloes/` e `metodologias/` existem só no computador de quem tem a matrícula.
+
+[link quebrado de proposito](harness/nao-existe.md)
