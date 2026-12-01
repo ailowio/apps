@@ -1,6 +1,8 @@
 // Teste dos hooks do harness (rode: node harness/scripts/test-hooks.mjs).
 // Os payloads são montados aqui, com JSON.stringify, exatamente como o Claude Code os envia.
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -43,20 +45,40 @@ guard("Bash: git diff .env (imprimiria conteúdo)", A, "Bash", "command", `git d
 guard("Bash: npm run envcheck && echo dotenv", A, "Bash", "command", "npm run envcheck && echo dotenv", false);
 guard("FORA de D:\\apps: Read .env", `C:${B}Users${B}usuario`, "Read", "file_path", `C:${B}x${B}${ENV}`, false);
 
+// Raiz de mentira, com os hooks copiados e um registro de lições controlado: o aviso do session-start
+// depende do registro e da data de hoje, então esses casos não podem ler o registro real.
+const raizes = [];
+const raizTemporaria = (prazos = []) => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "harness-clone-"));
+  raizes.push(raiz);
+  const sd = path.join(raiz, "harness", "scripts");
+  const ld = path.join(raiz, "harness", "aprendizado", "licoes");
+  fs.mkdirSync(sd, { recursive: true });
+  fs.mkdirSync(ld, { recursive: true });
+  for (const f of ["session-start.mjs", "guard-env.mjs", "prompt-aprendizado.mjs", "licoes.mjs"]) fs.copyFileSync(path.join(dir, f), path.join(sd, f));
+  prazos.forEach((prazo, i) => fs.writeFileSync(path.join(ld, `L-${i + 1}.md`),
+    `---\nid: L-000${i + 1}\nstatus: aberta\ncategoria: testes\nprazo_acao: ${prazo}\n---\n`));
+  const runC = (script, payload) => spawnSync("node", [path.join(sd, script)], { input: JSON.stringify(payload), encoding: "utf8" });
+  return { raiz, runC };
+};
+const emDia = raizTemporaria(["2999-01-01"]);
+const vencida = raizTemporaria(["2000-01-01"]);
+
 console.log("— session-start (SessionStart) —");
-const ss = (name, cwd, expect) => {
-  const r = run("session-start.mjs", { cwd });
+const ss = (name, ambiente, cwd, expect, trecho = "") => {
+  const r = ambiente.runC("session-start.mjs", { cwd });
   let ok = r.status === 0;
   if (expect === "silent") ok = ok && r.stdout === "";
   if (expect === "context") ok = ok && r.stdout.includes("HARNESS ATIVO") && !r.stdout.includes("systemMessage");
-  if (expect === "warn") ok = ok && r.stdout.includes("systemMessage");
+  if (expect === "warn") ok = ok && r.stdout.includes("systemMessage") && r.stdout.includes(trecho);
   if (!ok) fail++;
   console.log(`${ok ? "OK  " : "FAIL"} start  ${name.padEnd(46)} ${expect}`);
 };
-ss("cwd D:\\apps", A, "context");
-ss("cwd D:\\apps\\harness", `${A}${B}harness`, "context");
-ss("cwd app sem tier/CLAUDE.md (D:\\apps\\_nao_existe)", `${A}${B}_nao_existe`, "warn");
-ss("cwd fora de D:\\apps", `C:${B}Users${B}usuario`, "silent");
+ss("raiz do repositório, lições em dia", emDia, emDia.raiz, "context");
+ss("pasta harness, lições em dia", emDia, path.join(emDia.raiz, "harness"), "context");
+ss("app sem tier/CLAUDE.md", emDia, path.join(emDia.raiz, "_nao_existe"), "warn", "sem TIER");
+ss("raiz com lição vencida", vencida, vencida.raiz, "warn", "L-0001");
+ss("cwd fora do repositório", emDia, `C:${B}Users${B}usuario`, "silent");
 
 console.log("— session-start: resumo do registro de lições —");
 {
@@ -83,13 +105,7 @@ pa("falha fora de D:\\apps", `C:${B}Users${B}usuario`, "quebrou tudo", false);
 
 console.log("— clone em outra pasta (ADR-002): a raiz vem da localização do script —");
 {
-  const fs = await import("node:fs");
-  const os = await import("node:os");
-  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "harness-clone-"));
-  const sd = path.join(raiz, "harness", "scripts");
-  fs.mkdirSync(sd, { recursive: true });
-  for (const f of ["session-start.mjs", "guard-env.mjs", "prompt-aprendizado.mjs", "licoes.mjs"]) fs.copyFileSync(path.join(dir, f), path.join(sd, f));
-  const runC = (script, payload) => spawnSync("node", [path.join(sd, script)], { input: JSON.stringify(payload), encoding: "utf8" });
+  const { raiz, runC } = raizTemporaria();
   const casos = [
     ["start  clone: contexto do harness", runC("session-start.mjs", { cwd: raiz }).stdout.includes("HARNESS ATIVO")],
     ["guard  clone: bloqueia Read .env", runC("guard-env.mjs", { cwd: raiz, tool_name: "Read", tool_input: { file_path: path.join(raiz, ENV) } }).stdout.includes('"permissionDecision":"deny"')],
@@ -97,8 +113,8 @@ console.log("— clone em outra pasta (ADR-002): a raiz vem da localização do 
     ["start  clone: fora do clone fica calado", runC("session-start.mjs", { cwd: os.tmpdir() }).stdout === ""],
   ];
   for (const [n, ok] of casos) { if (!ok) fail++; console.log(`${ok ? "OK  " : "FAIL"} ${n}`); }
-  fs.rmSync(raiz, { recursive: true, force: true });
 }
+for (const r of raizes) fs.rmSync(r, { recursive: true, force: true });
 
 console.log("— licoes.mjs —");
 {

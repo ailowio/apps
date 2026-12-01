@@ -21,8 +21,10 @@ Toda mudança no harness entra aqui, ligada à lição (`L-NNNN`), decisão ou f
   - §6 reprova termo privado (lista local `.termos-privados.txt`), e-mail ou pasta de usuário;
   - §7 confere os comandos de onboarding e as fichas;
   - §8 confere as skills e o catálogo.
+- **CI do harness** (`.github/workflows/harness.yml`, CI-01): `check-harness`, os três testes e `skills verificar` em Linux e Windows, em cada PR e em cada push na `main`; só leitura, sem segredos, actions fixadas por SHA.
 ### Corrigido (achados do teste de ponta a ponta em clone limpo — L-0046)
 - `test-hooks.mjs` deixa de assumir `D:\apps`.
+- `test-hooks.mjs` deixa de depender do registro real de lições e da data: os casos do `session-start` usam um registro controlado, com casos separados para "em dia" (sem aviso) e "vencida" (avisa) — L-0014.
 - `/comecar` grava no `CLAUDE.md` do app o caminho relativo `../harness`; o roteiro passa a explicar os pedidos de permissão da ferramenta.
 ### Alterado
 - Hooks (`session-start`, `guard-env`, `prompt-aprendizado`) derivam a raiz da localização do script, em vez de `D:\apps` fixo: funcionam num clone em qualquer pasta. Comportamento em `D:\apps` inalterado (testes novos em `test-hooks.mjs`).
