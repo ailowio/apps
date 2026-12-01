@@ -22,7 +22,7 @@ recorrencia: 3
 A transição UXM-07 e o chrome usam a **marca oficial Ailow** (mesma do vídeo Remotion / `brand/logo-ailow.svg`: 5 paths CorelDRAW) e a animação LogoA (contorno → preenchimento).
 
 ## 2. O que aconteceu?
-Três tentativas “corrigiram” só a fonte do path (`hardcoded` → `logo.svg?raw`), mas o SVG do app era um **aproximado evenodd de 1 path**. Stroke-dash nele desenha cápsulas soltas; a marca do vídeo nunca entrou no app. Pedro apontou a animação em `D:/videos`.
+Três tentativas “corrigiram” só a fonte do path (`hardcoded` → `logo.svg?raw`), mas o SVG do app era um **aproximado evenodd de 1 path**. Stroke-dash nele desenha cápsulas soltas; a marca do vídeo nunca entrou no app. O usuário apontou a animação em `D:/videos`.
 
 ## 3. Por que houve diferença?
 - Asset errado tratado como “fonte única” (logo.svg simplificado ≠ brand).

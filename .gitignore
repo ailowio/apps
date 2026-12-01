@@ -17,6 +17,18 @@ _scratch/
 *.pem
 credentials.json
 
+# Apps criados aqui têm repositório próprio (ADR-002): toda pasta nova de primeiro nível fica fora
+# deste repositório, exceto as listadas abaixo.
+/*/
+!/harness/
+!/.cursor/
+!/.claude/
+!/.agents/
+!/.gemini/
+!/.github/
+# Configuração local do Claude Code (hooks instalados pelo /preparar-ambiente)
+.claude/settings.local.json
+
 # Apps with their own repos (stay local siblings; not part of this monorepo publish)
 ailow-cloud/
 ailow-index/
@@ -53,3 +65,7 @@ venv/
 dist/
 build/
 *.log
+
+# Lista local de termos privados (check-harness §6) e skills de domínio da central
+harness/.termos-privados.txt
+harness/skills/_privadas/

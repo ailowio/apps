@@ -1,0 +1,41 @@
+# Verificação do próprio harness (CI-01). Os apps criados dentro desta pasta têm repositório e CI próprios.
+name: harness
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: harness-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Links, IDs de regra, privacidade, comandos e skills
+        run: node harness/scripts/check-harness.mjs
+      - name: Testes das verificações
+        run: node harness/scripts/test-harness.mjs
+      - name: Testes dos hooks
+        run: node harness/scripts/test-hooks.mjs
+      - name: Testes da central de skills
+        run: node harness/scripts/test-skills.mjs
+      - name: Catálogo de skills em dia
+        run: node harness/scripts/skills.mjs verificar

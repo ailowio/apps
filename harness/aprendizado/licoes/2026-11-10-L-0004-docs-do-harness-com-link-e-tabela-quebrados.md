@@ -9,7 +9,7 @@ escopo: harness
 categoria: docs
 regras: DOC-01, DOC-07
 status: verificar
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-10
 verificar_em: 2026-12-10
 nivel_acao: automatizar

@@ -1,6 +1,8 @@
 // Teste dos hooks do harness (rode: node harness/scripts/test-hooks.mjs).
 // Os payloads são montados aqui, com JSON.stringify, exatamente como o Claude Code os envia.
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,7 +12,9 @@ const run = (script, payload) =>
 
 const B = "\\";
 const ENV = "." + "env"; // evita o literal no fonte
-const A = `D:${B}apps`;
+// Raiz do repositório = onde este script está (D:\apps na máquina do usuário master; qualquer pasta num clone). ADR-002.
+const A = path.resolve(dir, "..", "..");
+const AF = A.replace(/\\/g, "/");
 let fail = 0;
 const guard = (name, cwd, tool, key, val, expectDeny) => {
   const r = run("guard-env.mjs", { cwd, tool_name: tool, tool_input: { [key]: val } });
@@ -23,7 +27,7 @@ const guard = (name, cwd, tool, key, val, expectDeny) => {
 console.log("— guard-env (PreToolUse) —");
 guard("Read D:\\apps\\.env", A, "Read", "file_path", `${A}${B}${ENV}`, true);
 guard("Read x\\.env.local", `${A}${B}x`, "Read", "file_path", `${A}${B}x${B}${ENV}.local`, true);
-guard("Read .env.production (forward slash)", "D:/apps", "Read", "file_path", `D:/apps/${ENV}.production`, true);
+guard("Read .env.production (forward slash)", AF, "Read", "file_path", `${AF}/${ENV}.production`, true);
 guard("Grep path = .env", A, "Grep", "path", `${A}${B}${ENV}`, true);
 guard("Bash: cat .env", A, "Bash", "command", `cat ${ENV}`, true);
 guard("Bash: cat /d/apps/.env | head", A, "Bash", "command", `cat /d/apps/${ENV} | head`, true);
@@ -39,22 +43,42 @@ guard("Bash: git check-ignore -v .env", A, "Bash", "command", `git check-ignore 
 guard("Bash: git status", A, "Bash", "command", "git status --short", false);
 guard("Bash: git diff .env (imprimiria conteúdo)", A, "Bash", "command", `git diff ${ENV}`, true);
 guard("Bash: npm run envcheck && echo dotenv", A, "Bash", "command", "npm run envcheck && echo dotenv", false);
-guard("FORA de D:\\apps: Read .env", `C:${B}Users${B}pedro`, "Read", "file_path", `C:${B}x${B}${ENV}`, false);
+guard("FORA de D:\\apps: Read .env", `C:${B}Users${B}usuario`, "Read", "file_path", `C:${B}x${B}${ENV}`, false);
+
+// Raiz de mentira, com os hooks copiados e um registro de lições controlado: o aviso do session-start
+// depende do registro e da data de hoje, então esses casos não podem ler o registro real.
+const raizes = [];
+const raizTemporaria = (prazos = []) => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "harness-clone-"));
+  raizes.push(raiz);
+  const sd = path.join(raiz, "harness", "scripts");
+  const ld = path.join(raiz, "harness", "aprendizado", "licoes");
+  fs.mkdirSync(sd, { recursive: true });
+  fs.mkdirSync(ld, { recursive: true });
+  for (const f of ["session-start.mjs", "guard-env.mjs", "prompt-aprendizado.mjs", "licoes.mjs"]) fs.copyFileSync(path.join(dir, f), path.join(sd, f));
+  prazos.forEach((prazo, i) => fs.writeFileSync(path.join(ld, `L-${i + 1}.md`),
+    `---\nid: L-000${i + 1}\nstatus: aberta\ncategoria: testes\nprazo_acao: ${prazo}\n---\n`));
+  const runC = (script, payload) => spawnSync("node", [path.join(sd, script)], { input: JSON.stringify(payload), encoding: "utf8" });
+  return { raiz, runC };
+};
+const emDia = raizTemporaria(["2999-01-01"]);
+const vencida = raizTemporaria(["2000-01-01"]);
 
 console.log("— session-start (SessionStart) —");
-const ss = (name, cwd, expect) => {
-  const r = run("session-start.mjs", { cwd });
+const ss = (name, ambiente, cwd, expect, trecho = "") => {
+  const r = ambiente.runC("session-start.mjs", { cwd });
   let ok = r.status === 0;
   if (expect === "silent") ok = ok && r.stdout === "";
   if (expect === "context") ok = ok && r.stdout.includes("HARNESS ATIVO") && !r.stdout.includes("systemMessage");
-  if (expect === "warn") ok = ok && r.stdout.includes("systemMessage");
+  if (expect === "warn") ok = ok && r.stdout.includes("systemMessage") && r.stdout.includes(trecho);
   if (!ok) fail++;
   console.log(`${ok ? "OK  " : "FAIL"} start  ${name.padEnd(46)} ${expect}`);
 };
-ss("cwd D:\\apps", A, "context");
-ss("cwd D:\\apps\\harness", `${A}${B}harness`, "context");
-ss("cwd app sem tier/CLAUDE.md (D:\\apps\\_nao_existe)", `${A}${B}_nao_existe`, "warn");
-ss("cwd fora de D:\\apps", `C:${B}Users${B}pedro`, "silent");
+ss("raiz do repositório, lições em dia", emDia, emDia.raiz, "context");
+ss("pasta harness, lições em dia", emDia, path.join(emDia.raiz, "harness"), "context");
+ss("app sem tier/CLAUDE.md", emDia, path.join(emDia.raiz, "_nao_existe"), "warn", "sem TIER");
+ss("raiz com lição vencida", vencida, vencida.raiz, "warn", "L-0001");
+ss("cwd fora do repositório", emDia, `C:${B}Users${B}usuario`, "silent");
 
 console.log("— session-start: resumo do registro de lições —");
 {
@@ -77,7 +101,20 @@ pa("\"não era isso que eu pedi\"", A, "não era isso que eu pedi", true);
 pa("\"deu erro de novo no deploy\"", A, "deu erro de novo no deploy", true);
 pa("\"crie a tela de cadastro\" (neutro)", A, "crie a tela de cadastro de clientes", false);
 pa("\"gere o pdf\" (neutro)", A, "gere o pdf para whatsapp", false);
-pa("falha fora de D:\\apps", `C:${B}Users${B}pedro`, "quebrou tudo", false);
+pa("falha fora de D:\\apps", `C:${B}Users${B}usuario`, "quebrou tudo", false);
+
+console.log("— clone em outra pasta (ADR-002): a raiz vem da localização do script —");
+{
+  const { raiz, runC } = raizTemporaria();
+  const casos = [
+    ["start  clone: contexto do harness", runC("session-start.mjs", { cwd: raiz }).stdout.includes("HARNESS ATIVO")],
+    ["guard  clone: bloqueia Read .env", runC("guard-env.mjs", { cwd: raiz, tool_name: "Read", tool_input: { file_path: path.join(raiz, ENV) } }).stdout.includes('"permissionDecision":"deny"')],
+    ["prompt clone: lembra a lição", runC("prompt-aprendizado.mjs", { cwd: raiz, prompt: "isso está errado, quebrou o build" }).stdout.includes("MC-01/MC-14")],
+    ["start  clone: fora do clone fica calado", runC("session-start.mjs", { cwd: os.tmpdir() }).stdout === ""],
+  ];
+  for (const [n, ok] of casos) { if (!ok) fail++; console.log(`${ok ? "OK  " : "FAIL"} ${n}`); }
+}
+for (const r of raizes) fs.rmSync(r, { recursive: true, force: true });
 
 console.log("— licoes.mjs —");
 {

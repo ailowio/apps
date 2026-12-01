@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: processo
 regras: GIT-01, SEC-05
 status: verificar
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-11
 verificar_em: 2026-12-10
 nivel_acao: orientar
@@ -37,7 +37,7 @@ Ao tirar o `acervo/` do versionamento (repositório público), as cópias locais
 
 ## 2. O que aconteceu?
 Fatos, linha do tempo curta, impacto. Sem nomes de culpados.
-O PR #3 removeu os 3 arquivos do discovery do índice do Git e passou a ignorar `acervo/`. Ao integrar esse merge no clone local, o Git removeu do disco os arquivos que deixaram de ser rastreados (ignorar um arquivo não impede o Git de apagá-lo quando uma remoção rastreada é aplicada). Impacto: as cópias locais sumiram da pasta de trabalho; o material só voltou porque havia cópia fora do repositório (o commit f1ebec5 diz "cópias locais preservadas"). Estado conferido nesta sessão: os arquivos estão de volta em `acervo/marcant/discovery/`. O relato do apagamento vem do Pedro; eu não observei o evento.
+O PR #3 removeu os 3 arquivos do discovery do índice do Git e passou a ignorar `acervo/`. Ao integrar esse merge no clone local, o Git removeu do disco os arquivos que deixaram de ser rastreados (ignorar um arquivo não impede o Git de apagá-lo quando uma remoção rastreada é aplicada). Impacto: as cópias locais sumiram da pasta de trabalho; o material só voltou porque havia cópia fora do repositório (o commit f1ebec5 diz "cópias locais preservadas"). Estado conferido nesta sessão: os arquivos estão de volta em `acervo/cliente/discovery/`. O relato do apagamento vem do usuário; eu não observei o evento.
 
 ## 3. Por que houve diferença? (fatores contribuintes)
 - O material tinha uma única cópia útil (o working tree) e estava rastreado até o PR #3.
@@ -52,9 +52,9 @@ Pergunte "como" a situação levou a isso (ferramenta, informação disponível,
 ## 5. Ações
 | # | Ação (verificável) | Correção ou corretiva | Tipo (prevenir/detectar/mitigar) | Nível (MC-07) | Dono | Prazo | Status |
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
-| 1 | Restaurar as cópias locais do acervo | correção | mitigar | — | Pedro | 2026-11-11 | feito (arquivos presentes) |
+| 1 | Restaurar as cópias locais do acervo | correção | mitigar | — | usuário master | 2026-11-11 | feito (arquivos presentes) |
 | 2 | Item em licoes-ativas: copiar para fora do repo antes de integrar merge que remove arquivos rastreados | corretiva | prevenir | orientar | agente | 2026-11-11 | feito |
-| 3 | Avaliar automação (script/hook que avise ao detectar `git rm --cached` em arquivos existentes sem backup) | corretiva | detectar | automatizar | Pedro | 2026-12-10 | aberta |
+| 3 | Avaliar automação (script/hook que avise ao detectar `git rm --cached` em arquivos existentes sem backup) | corretiva | detectar | automatizar | usuário master | 2026-12-10 | aberta |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: nenhuma nova perda local de arquivo ignorado até a revisão mensal; decidir sobre a ação 3.

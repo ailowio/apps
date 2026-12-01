@@ -60,7 +60,7 @@ git push -u origin feature/formulario-contato   # abre PR
 - `PATCH`: correção/otimização sem mudar contrato (trocar banco sem alterar respostas pode ser PATCH).
 - Ao subir um nível, os da direita zeram (2.4.1 → 2.5.0 → 3.0.0).
 - Pré-release: `1.0.0-alpha.1 < -beta.1 < -rc.1 < 1.0.0`.
-- Versão de produto interno com granularidade fina (ex.: um bump por feature, como no `sgi-copel` 2.454.0) é escolha válida **se** a regra é consistente e o CHANGELOG acompanha — registrar no README do app.
+- Versão de produto interno com granularidade fina (ex.: um bump por feature, como no `erp-referencia` 2.454.0) é escolha válida **se** a regra é consistente e o CHANGELOG acompanha — registrar no README do app.
 
 ### Template mínimo de PR
 Ver [`../templates/pull-request.md`](../templates/pull-request.md).

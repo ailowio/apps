@@ -20,7 +20,7 @@ Práticas destiladas do curso FullCycle 4.0 / Geração Tech, organizadas em **r
 | 12 | [ai-assistant.md](ai-assistant.md) | `IA` | IA no desenvolvimento: prompts, contexto, riscos, ciclo, governança |
 | 13 | [auditoria-governanca.md](auditoria-governanca.md) | `AUD` | **Auditoria de sistemas — 4 pilares**: acessos, mudanças, rotinas computacionais, interfaces; evidências; LGPD. *(origem: pesquisa externa, não o curso)* |
 | 14 | [melhoria-continua.md](melhoria-continua.md) | `MC` | **Melhoria contínua — falhas viram aprendizado**: registro de lições, análise sem culpa (AAR), hierarquia de mecanismos, verificação de eficácia, lições ativas para agentes, revisões periódicas, poda de regras. *(origem: pesquisa externa)* |
-| 15 | [ux-mobile.md](ux-mobile.md) | `UXM` | **UX para apps mobile/PWA**: sem scroll de página, sem pull-to-refresh, Voltar nunca sai do app, toast no lugar de erro inline, paleta única, listas paginadas, grade de ícones, wizards. *(origem: decisões do Pedro)* |
+| 15 | [ux-mobile.md](ux-mobile.md) | `UXM` | **UX para apps mobile/PWA**: sem scroll de página, sem pull-to-refresh, Voltar nunca sai do app, toast no lugar de erro inline, paleta única, listas paginadas, grade de ícones, wizards. *(origem: decisões do usuário)* |
 
 ## Formato de cada arquivo
 
@@ -40,4 +40,4 @@ Práticas destiladas do curso FullCycle 4.0 / Geração Tech, organizadas em **r
 > As práticas `01–12` vêm do curso; a `14` (melhoria contínua, ver [`../reference/melhoria-continua-fontes.md`](../reference/melhoria-continua-fontes.md)) é o motor que faz o harness evoluir; a `13` vem de pesquisa em fontes externas (ver [`../reference/auditoria-fontes.md`](../reference/auditoria-fontes.md)) e reaproveita boa parte das anteriores como **evidência de controle**.
 
 Fontes brutas FullCycle: `../modules/`, `../auloes/*/transcript.md`, `../bibliography/`. Rastreabilidade: [`../reference/rastreabilidade-curso.md`](../reference/rastreabilidade-curso.md).  
-Pack + ponte GenAI (candidato a destilação): [`../metodologias/ia-generativa-40/`](../metodologias/ia-generativa-40/SOURCE.md) · [`../reference/ponte-fullcycle-ia-generativa.md`](../reference/ponte-fullcycle-ia-generativa.md).
+Pack + ponte GenAI (candidato a destilação): `../metodologias/ia-generativa-40/` *(local)* · [`../reference/ponte-fullcycle-ia-generativa.md`](../reference/ponte-fullcycle-ia-generativa.md).

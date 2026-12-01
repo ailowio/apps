@@ -8,13 +8,13 @@ Onde o material do curso é simplificado, ambíguo ou se contradiz — e o que o
 |------|---------|--------|
 | **Tiers S/A/B** | Criados pelo harness (PROTOCOLO §3) | O curso diz que maturidade é contextual (M4) e propõe projeto A/B (aulão 07) — o harness generaliza em 3 níveis para não impor rigor de produção a spikes nem relaxar em sistemas sérios |
 | **IDs de regra** (`TEST-07` etc.) | Criados pelo harness | Tornar regras citáveis em plano, PR e review |
-| **Comando único `verify`** | Regra CI-01 | Decorre do "mesmas verificações, mesmo ambiente"; no `sgi-copel` já existe (`pnpm verify`) |
+| **Comando único `verify`** | Regra CI-01 | Decorre do "mesmas verificações, mesmo ambiente"; no `erp-referencia` já existe (`pnpm verify`) |
 | **Pin de actions por SHA em tier B** | CI-18 | O curso ensina o princípio (M3 supply chain); os exemplos dele usam `@v4`. Harness: first-party por tag major em A, terceiros por SHA em B |
 | **Gate de reversão numérico obrigatório** | OPS-05 | Curso: "sem métrica instrumentada, canário vira deploy às cegas" |
-| **Handoff entre sessões** | PROTOCOLO §6.11 | Prática já usada no `sgi-copel` (`HANDOFF.md`, skill `execucao-em-sessoes`) |
-| **Prática 13 — Auditoria (`AUD-*`)** | Criada a pedido do Pedro após visita do auditor de sistemas; **não é do curso** | O curso cobre segurança/entrega mas não auditoria de TI; fontes externas com status de verificação em `auditoria-fontes.md`. Prazos (revisão de acessos trimestral/semestral, remoção em N dias, retenção) são **parametrizáveis**: definir com o auditor/negócio |
+| **Handoff entre sessões** | PROTOCOLO §6.11 | Prática já usada no `erp-referencia` (`HANDOFF.md`, skill `execucao-em-sessoes`) |
+| **Prática 13 — Auditoria (`AUD-*`)** | Criada a pedido do usuário após visita do auditor de sistemas; **não é do curso** | O curso cobre segurança/entrega mas não auditoria de TI; fontes externas com status de verificação em `auditoria-fontes.md`. Prazos (revisão de acessos trimestral/semestral, remoção em N dias, retenção) são **parametrizáveis**: definir com o auditor/negócio |
 | **AUD-96 (agentes de IA como atores auditáveis)** | Adaptação do harness | Junta IA-* do curso com controles de acesso/mudança de auditoria |
-| **Prática 14 — Melhoria contínua (`MC-*`)** | Criada a pedido do Pedro; **não é do curso** | Metodologias externas com status de verificação em `melhoria-continua-fontes.md`. A hierarquia de 5 níveis, o escalonamento por recorrência (MC-11), as lições ativas com limite de 25 (MC-13), os hooks e os prazos ("≤ 1 dia", cadências) são **desenho do harness**, ajustáveis na revisão trimestral |
+| **Prática 14 — Melhoria contínua (`MC-*`)** | Criada a pedido do usuário; **não é do curso** | Metodologias externas com status de verificação em `melhoria-continua-fontes.md`. A hierarquia de 5 níveis, o escalonamento por recorrência (MC-11), as lições ativas com limite de 25 (MC-13), os hooks e os prazos ("≤ 1 dia", cadências) são **desenho do harness**, ajustáveis na revisão trimestral |
 
 ## 2. Números que o curso apresenta com ressalva
 
@@ -48,7 +48,7 @@ Onde o material do curso é simplificado, ambíguo ou se contradiz — e o que o
 ## 5. O que o curso **não** cobriu (decidir caso a caso, com ADR)
 
 Autenticação/autorização em profundidade (além de OWASP/least privilege) · multi-tenancy/RLS · migrações de banco como disciplina própria · front-end (a11y, estado, design system) · mobile · custo de nuvem (FinOps) · LGPD/compliance · backup/DR formal · feature management como produto · versionamento de eventos/contratos assíncronos · resiliência (circuit breaker, bulkhead — só citado via *Release It!*).
-Esses temas aparecem no `sgi-copel` (RLS, Edge Functions, design system) — ver [`../adoption/sgi-copel.md`](../adoption/sgi-copel.md). Quando virarem recorrentes, criar prática nova no harness.
+Esses temas aparecem no `erp-referencia` (RLS, Edge Functions, design system) — ver [`../adoption/erp-referencia.md`](../adoption/erp-referencia.md). Quando virarem recorrentes, criar prática nova no harness.
 
 ## 6. Material comercial
 `bibliography/tom-taulli.md`: obra comprada à parte; só o que o LMS publicou está espelhado. Não versionar PDFs/vídeos proprietários.

@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: docker
 regras: ENV-02, ENV-04, SEC-01, MC-07
 status: em-acao
-dono: pedro
+dono: usuário master
 prazo_acao: 2026-11-12
 verificar_em: 2026-11-19
 nivel_acao: documentar
@@ -44,7 +44,7 @@ Manter: caminho sem Docker (`dev:db`…) para não depender de WSL no dia a dia.
 | # | Ação (verificável) | Correção ou corretiva | Tipo (prevenir/detectar/mitigar) | Nível (MC-07) | Dono | Prazo | Status |
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
 | 1 | Remover `Docker Desktop` de `HKCU\...\Run`; manter `AutoStart: false` | correção | mitigar | eliminar | agente | 2026-11-11 | feita |
-| 2 | Instalar WSL2 + Ubuntu; documentar SVM na BIOS | correção | prevenir | documentar | pedro+agente | 2026-11-12 | feita |
+| 2 | Instalar WSL2 + Ubuntu; documentar SVM na BIOS | correção | prevenir | documentar | usuário+agente | 2026-11-12 | feita |
 | 3 | Mover `.env` para `ailow-cloud/`; remover `AUTH_PEPPER=` vazio duplicado; `git check-ignore -v .env` | correção | prevenir | padronizar | agente | 2026-11-12 | feita |
 | 4 | Publicar `docs/dev-windows.md` + atualizar README e diário do plano | corretiva | prevenir | documentar | agente | 2026-11-12 | feita |
 | 5 | Item em `licoes-ativas.md` (autostart Docker ≠ settings; `.env` sem chave vazia duplicada) | corretiva | prevenir | orientar | agente | 2026-11-12 | aberta |

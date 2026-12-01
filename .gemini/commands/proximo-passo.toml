@@ -1,0 +1,6 @@
+description = "Trilha guiada: conduz a próxima etapa do app criado pelo /comecar"
+prompt = """
+Siga integralmente o roteiro abaixo (arquivo harness/onboarding/proximo-passo.md) para a etapa atual do app.
+
+@{harness/onboarding/proximo-passo.md}
+"""

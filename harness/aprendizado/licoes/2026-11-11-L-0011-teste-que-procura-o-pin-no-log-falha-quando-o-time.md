@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: testes
 regras: TEST-08, SEC-16
 status: verificar
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-12
 verificar_em: 2026-12-10
 nivel_acao: eliminar
@@ -36,7 +36,7 @@ No `verify` final da S06 o teste falhou uma vez e passou na repetição, sem mud
 | # | Ação (verificável) | Correção ou corretiva | Tipo (prevenir/detectar/mitigar) | Nível (MC-07) | Dono | Prazo | Status |
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
 | 1 | Repetir o `verify` (passou) e registrar a coincidência | correção | mitigar | — | agente | 2026-11-11 | feito |
-| 2 | PR de limpeza: asserção parseia JSON e compara valores de campo (e `"pin":"…"`); TEST-08 preservado | corretiva | prevenir | eliminar | agente + Pedro | 2026-11-12 | feita |
+| 2 | PR de limpeza: asserção parseia JSON e compara valores de campo (e `"pin":"…"`); TEST-08 preservado | corretiva | prevenir | eliminar | agente + usuário master | 2026-11-12 | feita |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: nenhuma falha intermitente desse teste até 2026-12-10.

@@ -9,7 +9,7 @@ escopo: app:ailow-index
 categoria: deploy
 regras: OPS-04, AUD-24, L-0023
 status: em-acao
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-26
 verificar_em: 2026-12-10
 nivel_acao: documentar
@@ -44,7 +44,7 @@ Quando o DNS de `ailow.com.br` passasse a resolver, o Traefik emitiria o certifi
 ## 3. Por que houve diferença? (fatores contribuintes)
 - O Traefik v2 só pede certificado quando recebe uma configuração nova. Uma falha de ACME não agenda nova tentativa; a checagem periódica cuida só da renovação de certificados que já existem.
 - Reaplicar a mesma tag pelo pipeline também não resolveria: o `docker stack deploy` com spec idêntica não muda nada, e o runbook sugeria o "Re-run" como saída.
-- O deploy saiu antes do DNS (pedido do Pedro: "quero deployar logo"), e o runbook supunha DNS pronto antes do primeiro deploy.
+- O deploy saiu antes do DNS (pedido do usuário: "quero deployar logo"), e o runbook supunha DNS pronto antes do primeiro deploy.
 
 ## 4. O que manter / o que melhorar?
 - Manter: verificar com o IP fixado e olhar o log do Traefik antes de afirmar a causa.

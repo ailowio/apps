@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: testes
 regras: TEST-09
 status: em-acao
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-20
 verificar_em: 2026-12-13
 nivel_acao: automatizar
@@ -46,7 +46,7 @@ Impacto: retrabalho (S16) e risco de abrir o PR com o CI vermelho. Nada chegou a
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
 | 1 | S16: reescrever os testes que dependem de `/?catalogo` e de dados acumulados; provar no `e2e.sh` | Corretiva | Prevenir | Padronizar | agente | 2026-11-14 | em andamento |
 | 2 | Item 19 em `licoes-ativas.md`: E2E precisa passar no ambiente do CI; criar os próprios dados; não usar rotas só de dev | Corretiva | Prevenir | Orientar | agente | 2026-11-13 | feito |
-| 3 | Lint/gate simples: falhar se um `*.e2e.ts` contiver `?catalogo` (grep no `verify` ou no CI) | Corretiva | Detectar | Automatizar | Pedro | 2026-11-30 | proposta |
+| 3 | Lint/gate simples: falhar se um `*.e2e.ts` contiver `?catalogo` (grep no `verify` ou no CI) | Corretiva | Detectar | Automatizar | usuário master | 2026-11-30 | proposta |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: o job `e2e` do PR roda verde no primeiro push, sem reexecução.

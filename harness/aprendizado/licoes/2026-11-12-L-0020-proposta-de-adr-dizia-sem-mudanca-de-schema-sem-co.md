@@ -9,7 +9,7 @@ escopo: harness
 categoria: docs
 regras: ARQ-08, ARQ-09, OPS-11
 status: em-acao
-dono: Pedro
+dono: usuário master
 prazo_acao: 2026-11-19
 verificar_em: 2026-12-12
 nivel_acao: orientar
@@ -22,7 +22,7 @@ recorrencia: 1
 Ao propor opções de uma decisão estrutural, cada afirmação sobre custo ("sem migração", "muda só texto") deve estar conferida no código e no schema antes de o humano escolher.
 
 ## 2. O que aconteceu?
-No ADR 009 a opção A (alocar o número da venda no fim da transação) foi apresentada como "nenhuma migração de schema". Ao implementar, as FKs de `itens_venda` e `pagamentos_venda` para `vendas` não eram adiáveis, então a opção exigiu uma migração pequena e reversível. O Pedro escolheu A com esse dado incompleto. Nada quebrou: o ADR foi corrigido na própria sessão e a migração passou no teste de subida e descida.
+No ADR 009 a opção A (alocar o número da venda no fim da transação) foi apresentada como "nenhuma migração de schema". Ao implementar, as FKs de `itens_venda` e `pagamentos_venda` para `vendas` não eram adiáveis, então a opção exigiu uma migração pequena e reversível. O usuário escolheu A com esse dado incompleto. Nada quebrou: o ADR foi corrigido na própria sessão e a migração passou no teste de subida e descida.
 
 ## 3. Por que houve diferença? (fatores contribuintes)
 - Li as imutabilidades (GRANTs de `movimentos_estoque` e `lancamentos`) mas não as FKs do mesmo arquivo de migração, embora ele estivesse aberto.
@@ -36,7 +36,7 @@ Manter: parar no portão, mostrar alternativas e contraponto, medir antes de rel
 | # | Ação (verificável) | Correção ou corretiva | Tipo (prevenir/detectar/mitigar) | Nível (MC-07) | Dono | Prazo | Status |
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
 | 1 | ADR 009 corrigido (opção A e tabela comparativa) | correção | mitigar | documentar | agente | 2026-11-12 | feito |
-| 2 | Lição ativa 14 em `licoes-ativas.md`: conferir FKs, CHECKs, únicos, GRANTs e triggers antes de afirmar o custo de uma opção | corretiva | prevenir | orientar | Pedro | 2026-11-19 | feito |
+| 2 | Lição ativa 14 em `licoes-ativas.md`: conferir FKs, CHECKs, únicos, GRANTs e triggers antes de afirmar o custo de uma opção | corretiva | prevenir | orientar | usuário master | 2026-11-19 | feito |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: nos próximos ADRs com opções que mudam a ordem de gravação, a seção de custo cita as restrições conferidas e nenhuma migração "surpresa" aparece na implementação.

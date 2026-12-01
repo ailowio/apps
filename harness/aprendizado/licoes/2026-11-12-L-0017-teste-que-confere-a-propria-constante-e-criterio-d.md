@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: testes
 regras: TEST-08, IA-05
 status: em-acao
-dono: Pedro
+dono: usuário master
 prazo_acao: 2026-11-16
 verificar_em: 2026-11-16
 nivel_acao: automatizar
@@ -50,10 +50,10 @@ Manter: mutação e medição real em 360×640 que as sessões já faziam. Melho
 ## 5. Ações
 | # | Ação (verificável) | Correção ou corretiva | Tipo (prevenir/detectar/mitigar) | Nível (MC-07) | Dono | Prazo | Status |
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
-| 1 | E2E `apps/web/e2e/venda-toques.e2e.ts` mede os toques no navegador real; canário (limite 4) reprova | Corretiva | Detectar | Automatizar | Pedro | 2026-11-12 | feito |
-| 2 | Remover `toques.ts` e seu teste (tautologia) | Correção | Prevenir | Eliminar | Pedro | 2026-11-12 | feito |
-| 3 | Rodar o E2E no CI (job com Postgres, API e Vite) | Corretiva | Detectar | Automatizar | Pedro | 2026-11-16 | aberta (S13) |
-| 4 | Item 13 em `licoes-ativas.md` | Corretiva | Prevenir | Orientar | Pedro | 2026-11-12 | feito |
+| 1 | E2E `apps/web/e2e/venda-toques.e2e.ts` mede os toques no navegador real; canário (limite 4) reprova | Corretiva | Detectar | Automatizar | usuário master | 2026-11-12 | feito |
+| 2 | Remover `toques.ts` e seu teste (tautologia) | Correção | Prevenir | Eliminar | usuário master | 2026-11-12 | feito |
+| 3 | Rodar o E2E no CI (job com Postgres, API e Vite) | Corretiva | Detectar | Automatizar | usuário master | 2026-11-16 | aberta (S13) |
+| 4 | Item 13 em `licoes-ativas.md` | Corretiva | Prevenir | Orientar | usuário master | 2026-11-12 | feito |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: o E2E roda no CI da S13 e reprova quando o fluxo passa de 8 toques; nenhum critério mensurável fica sem teste que exercite a interface ou a API.

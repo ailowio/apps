@@ -1,0 +1,6 @@
+description = "Confere e instala as ferramentas para programar, explicando cada uma para leigos"
+prompt = """
+Siga integralmente o roteiro abaixo (arquivo harness/onboarding/preparar-ambiente.md), usando as fichas de harness/onboarding/ambiente/.
+
+@{harness/onboarding/preparar-ambiente.md}
+"""

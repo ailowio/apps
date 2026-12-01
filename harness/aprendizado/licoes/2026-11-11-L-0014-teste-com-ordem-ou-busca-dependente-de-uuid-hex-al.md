@@ -13,7 +13,7 @@ dono: agente
 prazo_acao: 2026-11-12
 verificar_em: 2026-12-10
 nivel_acao: eliminar
-recorrencia: 3
+recorrencia: 4
 ---
 <!--
 Campos (MC-01..MC-11):
@@ -67,3 +67,6 @@ Manter: testes que só afirmam sobre dados criados por eles (L-0008) e o relógi
 
 ## Recorrência 3 (2026-11-16, ailow-cloud, rodada 2 de UX)
 `test/paginacao.test.ts` conferia a ordem da lista do banco com `localeCompare('pt-BR')` do JavaScript: passou no Windows e reprovou no Linux do CI ("Peça" x "PECA": a collation do Postgres não é a do JS). Mesma família: a expectativa dependia do ambiente, não do comportamento. Correção: comparar com uma leitura única ordenada **pelo próprio banco**. Regra: ordem de texto se confere contra o banco (ou contra a coluna sequencial), nunca contra uma ordenação refeita no JS.
+
+## Recorrência 4 (2026-12-01, harness, `test-hooks.mjs`)
+Dois casos do `session-start` liam o registro **real** de lições: assim que uma lição venceu, o hook passou a avisar (comportamento correto) e o teste, que esperava silêncio, ficou vermelho sem nenhuma mudança de código. Outro caso ("app sem tier") passava mesmo que o motivo certo sumisse, porque o aviso de lições vencidas bastava. Mesma família: a expectativa dependia dos dados e da data. Correção (mecanismo): raiz temporária com registro controlado, casos separados "em dia" e "vencida", e o aviso conferido pelo texto; canários nas duas direções reprovaram.

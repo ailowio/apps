@@ -1,0 +1,7 @@
+description = "Apelido de /comecar: onboarding do harness para iniciantes"
+prompt = """
+Você vai conduzir o onboarding do harness deste repositório para uma pessoa iniciante.
+Siga integralmente o roteiro abaixo (arquivo harness/onboarding/comecar.md), etapa por etapa, uma pergunta por vez, em português.
+
+@{harness/onboarding/comecar.md}
+"""

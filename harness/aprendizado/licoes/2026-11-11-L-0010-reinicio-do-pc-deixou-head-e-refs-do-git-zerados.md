@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: processo
 regras: GIT-01, IA-05
 status: em-acao
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-14
 verificar_em: 2026-12-10
 nivel_acao: orientar
@@ -38,7 +38,7 @@ Ao abrir a S06, `git status` dentro de `ailow-cloud` respondia "No commits yet" 
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
 | 1 | Restaurar HEAD/refs a partir do reflog e rodar `git fsck` | correção | mitigar | — | agente | 2026-11-11 | feito |
 | 2 | Lição ativa 8: depois de reinício/queda, conferir `git rev-parse --show-toplevel` e procurar arquivos de `.git` só com NUL antes de qualquer commit | corretiva | detectar | orientar | agente | 2026-11-11 | feito |
-| 3 | Avaliar verificação automática de integridade do Git no hook de início de sessão (aviso se o toplevel não for o app ou se `HEAD` for ilegível) | corretiva | detectar | automatizar | Pedro | 2026-11-14 | aberta |
+| 3 | Avaliar verificação automática de integridade do Git no hook de início de sessão (aviso se o toplevel não for o app ou se `HEAD` for ilegível) | corretiva | detectar | automatizar | usuário master | 2026-11-14 | aberta |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: próximo reinício/queda detectado e reparado (ou avisado pelo hook) antes de qualquer commit.

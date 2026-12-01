@@ -29,7 +29,7 @@ Menções a carreira/LinkedIn/mercado → pack separado `D:\fullcycle-comercial\
 
 ## Outros cursos (não FullCycle)
 
-Packs de metodologia/curso externos vivem em [`metodologias/`](metodologias/README.md) (ADR-001). Cada slug tem `SOURCE.md` próprio. A bancada de vídeo/motion permanece em `D:\videos\_harness\base\`.
+Packs de metodologia/curso externos vivem em `metodologias/` *(local)* (ADR-001). Cada slug tem `SOURCE.md` próprio. A bancada de vídeo/motion permanece em `D:\videos\_harness\base\`.
 
 ## Aviso do LMS sobre aulões
 

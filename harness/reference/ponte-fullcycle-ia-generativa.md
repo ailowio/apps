@@ -2,7 +2,7 @@
 
 > Mapa operacional para **projetos futuros** e apps existentes.  
 > FullCycle = regras em `practices/` (já destilado).  
-> IA Generativa = fonte em [`../metodologias/ia-generativa-40/`](../metodologias/ia-generativa-40/SOURCE.md) (**ainda não** é regra citável até destilar).
+> IA Generativa = fonte em `../metodologias/ia-generativa-40/` *(local)* (**ainda não** é regra citável até destilar).
 
 | Curso | LMS | Onde no harness | Papel |
 |-------|-----|-----------------|-------|
@@ -10,7 +10,7 @@
 | **IA Generativa 4.0** | `id=42` | `metodologias/ia-generativa-40/` | Como **construir sobre modelos** (prompt→RAG→MCP→n8n→agentes) |
 
 Rastreabilidade FullCycle: [`rastreabilidade-curso.md`](rastreabilidade-curso.md).  
-Pack IA Gen: [`../metodologias/ia-generativa-40/MANIFEST.md`](../metodologias/ia-generativa-40/MANIFEST.md).
+Pack IA Gen: `../metodologias/ia-generativa-40/MANIFEST.md` *(local)*.
 
 ---
 
@@ -98,11 +98,11 @@ Usar estes nomes em ADR/issue. Cada um **exige** regras FullCycle + fonte IA Gen
 ### `ailow-index` (tier A · site estático)
 | Oportunidade | Padrão | FullCycle | Fonte IA Gen | Cuidado |
 |--------------|--------|-----------|--------------|---------|
-| Gerar rascunho de PR do changelog `/pedro` | IA-* (assistente de *dev*) | ADR 002, gates de conteúdo | M1 prompt | Humano confirma; blocklist |
+| Gerar rascunho de PR do changelog da página do autor | IA-* (assistente de *dev*) | ADR 002, gates de conteúdo | M1 prompt | Humano confirma; blocklist |
 | Busca semântica no portfólio (opcional futuro) | P-RAG | zero third-party até toque | M2 | Índice só de conteúdo já público |
 | **Evitar** chatbot genérico na home sem política | — | DOC/SEC site | ética M1 | Tier A: sem PII, sem form |
 
-### `sgi-copel` (fora de `D:\apps`, tier B sugerido · adoção)
+### `erp-referencia` (fora de `D:\apps`, tier B sugerido · adoção)
 | Oportunidade | Padrão | FullCycle (já forte) | Fonte IA Gen | Cuidado |
 |--------------|--------|----------------------|--------------|---------|
 | Copiloto de módulo v2 (explicar tela / sugerir preenchimento) | P-MCP + IA-06 | AGENTS.md, skills | MCP M2 | Nunca service_role; tenant |
@@ -166,6 +166,6 @@ Regra: **não** promover pack → `practices/` sem (a) ID, (b) força/tier, (c) 
 
 ## 8. Manutenção
 
-- Dono: Pedro (harness).  
+- Dono: usuário master (harness).  
 - Atualizar esta ponte quando: (1) destilar regra nova, (2) novo app em `D:\apps`, (3) re-inventário do pack `id=42`.  
 - Revisar junto com ADR-001 (metodologias) e `metodologias/INDEX.md`.

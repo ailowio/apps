@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: processo
 regras: MC-01
 status: em-acao
-dono: Pedro (execução: agente)
+dono: usuário master (execução: agente)
 prazo_acao: 2026-11-18
 verificar_em: 2026-12-10
 nivel_acao: orientar

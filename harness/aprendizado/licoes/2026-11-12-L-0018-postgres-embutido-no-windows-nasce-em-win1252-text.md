@@ -9,7 +9,7 @@ escopo: app:ailow-cloud
 categoria: testes
 regras: TEST-12, ENV-02
 status: em-acao
-dono: Pedro
+dono: usuário master
 prazo_acao: 2026-11-16
 verificar_em: 2026-12-10
 nivel_acao: eliminar
@@ -50,8 +50,8 @@ Manter: Postgres real nos testes, e o teste de controle com texto "normal" ao la
 ## 5. Ações
 | # | Ação (verificável) | Correção ou corretiva | Tipo (prevenir/detectar/mitigar) | Nível (MC-07) | Dono | Prazo | Status |
 |---|--------------------|-----------------------|----------------------------------|---------------|------|-------|--------|
-| 1 | `INITDB_FLAGS` (`--encoding=UTF8 --locale-provider=icu --icu-locale=pt-BR --locale=C`) em `test/global-setup.ts` e `scripts/dev-db.ts`; teste `entrada-segura` com "Sutiã 😀" passa; 753 testes da API verdes | Correção | Prevenir | Eliminar | Pedro | 2026-11-12 | feito |
-| 2 | Recriar o cluster do `dev:db` (a flag só vale para cluster novo): apagar `.dev-data/pg` e rodar `dev:seed` | Corretiva | Prevenir | Eliminar | Pedro | 2026-11-16 | aberta (decisão do Pedro: apaga dados de dev) |
+| 1 | `INITDB_FLAGS` (`--encoding=UTF8 --locale-provider=icu --icu-locale=pt-BR --locale=C`) em `test/global-setup.ts` e `scripts/dev-db.ts`; teste `entrada-segura` com "Sutiã 😀" passa; 753 testes da API verdes | Correção | Prevenir | Eliminar | usuário master | 2026-11-12 | feito |
+| 2 | Recriar o cluster do `dev:db` (a flag só vale para cluster novo): apagar `.dev-data/pg` e rodar `dev:seed` | Corretiva | Prevenir | Eliminar | usuário master | 2026-11-16 | aberta (decisão do usuário: apaga dados de dev) |
 
 ## 6. Verificação de eficácia (MC-10)
 - Como vamos saber que funcionou: o teste com emoji passa no Windows e no CI; `SHOW server_encoding` do cluster novo é `UTF8`.

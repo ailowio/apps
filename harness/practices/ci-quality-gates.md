@@ -13,7 +13,7 @@
 
 | ID | Força | Regra | Tier |
 |----|-------|-------|------|
-| CI-01 | OBRIGATÓRIO | Existe **um comando único `verify`** (lint + tipos + testes [+ build]) que roda **igual** local e no CI. *(adaptação do harness; no `sgi-copel`: `pnpm verify`)* | A |
+| CI-01 | OBRIGATÓRIO | Existe **um comando único `verify`** (lint + tipos + testes [+ build]) que roda **igual** local e no CI. *(adaptação do harness; no `erp-referencia`: `pnpm verify`)* | A |
 | CI-02 | OBRIGATÓRIO | Pipeline dispara em **`pull_request` e `push` na `main`**. | A |
 | CI-03 | OBRIGATÓRIO | **Falhar cedo**: passos baratos antes (lint, tipos) dos caros (integração, build, scan). Passo que falha interrompe os seguintes. | A |
 | CI-04 | OBRIGATÓRIO | Gate de cobertura = **não cair vs `main`** (não "80% absoluto"). | B |
